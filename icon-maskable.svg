@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1b5e20"/>
+      <stop offset="100%" style="stop-color:#388e3c"/>
+    </linearGradient>
+  </defs>
+  <!-- Full bleed background (no rounding for maskable) -->
+  <rect width="512" height="512" fill="url(#bg2)"/>
+  <!-- Content in safe zone (inner ~80%) — centered -->
+  <path fill="#a5d6a7"
+    d="M256 108
+       C328 108 380 162 380 236
+       C380 298 342 347 286 361
+       L286 406 L226 406 L226 361
+       C170 347 132 298 132 236
+       C132 162 184 108 256 108Z"/>
+  <line x1="256" y1="120" x2="256" y2="406"
+        stroke="#1b5e20" stroke-width="8" stroke-linecap="round"/>
+  <path fill="none" stroke="#1b5e20" stroke-width="5" stroke-linecap="round"
+        d="M256 185 C236 172 213 169 194 172"/>
+  <path fill="none" stroke="#1b5e20" stroke-width="5" stroke-linecap="round"
+        d="M256 228 C234 215 208 212 187 215"/>
+  <path fill="none" stroke="#1b5e20" stroke-width="5" stroke-linecap="round"
+        d="M256 270 C236 258 214 255 195 258"/>
+  <path fill="none" stroke="#1b5e20" stroke-width="5" stroke-linecap="round"
+        d="M256 185 C276 172 299 169 318 172"/>
+  <path fill="none" stroke="#1b5e20" stroke-width="5" stroke-linecap="round"
+        d="M256 228 C278 215 304 212 325 215"/>
+  <path fill="none" stroke="#1b5e20" stroke-width="5" stroke-linecap="round"
+        d="M256 270 C276 258 298 255 317 258"/>
+  <circle cx="348" cy="354" r="54" fill="#66bb6a"/>
+  <path fill="none" stroke="white" stroke-width="14"
+        stroke-linecap="round" stroke-linejoin="round"
+        d="M318 355 L340 377 L378 332"/>
+</svg>

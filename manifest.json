@@ -1,0 +1,36 @@
+{
+  "name": "אוגדן דרישות סביבתיות לרישוי בנייה",
+  "short_name": "אוגדן סביבתי",
+  "description": "כלי עבודה למתכננים סביבתיים ויח\"ס — צ'קליסט לדרישות סביבתיות בשלבי רישוי הבנייה. המשרד להגנת הסביבה, גרסה 2 יולי 2025.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1b5e20",
+  "theme_color": "#2e7d32",
+  "lang": "he",
+  "dir": "rtl",
+  "orientation": "any",
+  "categories": ["government", "environment", "productivity"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "שאלון חדש",
+      "url": "./",
+      "description": "פתח שאלון חדש לבדיקת דרישות סביבתיות"
+    }
+  ]
+}

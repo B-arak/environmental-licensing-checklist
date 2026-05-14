@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1b5e20"/>
+      <stop offset="100%" style="stop-color:#388e3c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="90" fill="url(#bg)"/>
+  <!-- Leaf body -->
+  <path fill="#a5d6a7"
+    d="M256 72
+       C345 72 408 138 408 232
+       C408 308 356 368 284 385
+       L284 442 L228 442 L228 385
+       C156 368 104 308 104 232
+       C104 138 167 72 256 72Z"/>
+  <!-- Center vein -->
+  <line x1="256" y1="88" x2="256" y2="442"
+        stroke="#1b5e20" stroke-width="9" stroke-linecap="round"/>
+  <!-- Left veins -->
+  <path fill="none" stroke="#1b5e20" stroke-width="5.5" stroke-linecap="round"
+        d="M256 175 C232 159 204 155 182 159"/>
+  <path fill="none" stroke="#1b5e20" stroke-width="5.5" stroke-linecap="round"
+        d="M256 228 C230 212 200 208 175 212"/>
+  <path fill="none" stroke="#1b5e20" stroke-width="5.5" stroke-linecap="round"
+        d="M256 280 C233 265 208 262 187 265"/>
+  <!-- Right veins -->
+  <path fill="none" stroke="#1b5e20" stroke-width="5.5" stroke-linecap="round"
+        d="M256 175 C280 159 308 155 330 159"/>
+  <path fill="none" stroke="#1b5e20" stroke-width="5.5" stroke-linecap="round"
+        d="M256 228 C282 212 312 208 337 212"/>
+  <path fill="none" stroke="#1b5e20" stroke-width="5.5" stroke-linecap="round"
+        d="M256 280 C279 265 304 262 325 265"/>
+  <!-- Checkmark badge -->
+  <circle cx="370" cy="380" r="68" fill="#66bb6a"/>
+  <path fill="none" stroke="white" stroke-width="18"
+        stroke-linecap="round" stroke-linejoin="round"
+        d="M332 382 L358 408 L408 355"/>
+</svg>

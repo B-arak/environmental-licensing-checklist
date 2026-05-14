@@ -1,0 +1,28 @@
+# Local Claude / IDE config
+.claude/
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Extraction scripts and source data (not part of the app)
+extract_pdf.py
+extract_docx.py
+pdf_text.txt
+docx_text.txt
+*.docx
+planning_folder*.pdf
+planning_construction-licensing.docx
+
+# Vercel
+.vercel
+
+# Node (in case)
+node_modules/
+package-lock.json
+
+# Logs
+*.log

@@ -1,0 +1,2446 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אוגדן דרישות סביבתיות לשלבי רישוי הבנייה</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2e7d32">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="אוגדן סביבתי">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="application-name" content="אוגדן סביבתי">
+<meta name="description" content="כלי עבודה למתכננים סביבתיים — דרישות סביבתיות לשלבי רישוי הבנייה">
+<style>
+  /* ===== ROOT TOKENS ===== */
+  :root {
+    --green:       #2e7d32;
+    --green-light: #e8f5e9;
+    --green-mid:   #43a047;
+    --green-dark:  #1b5e20;
+    --accent:      #1565c0;
+    --accent-light:#e3f2fd;
+    --border:      #dde8dd;
+    --text:        #1a2e1a;
+    --gray:        #f4f6f4;
+    --warn-bg:     #fff8e1;
+    --warn-border: #ffe082;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', 'Arial Hebrew', Arial, sans-serif;
+    background: #eaeeea;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 55%, #388e3c 100%);
+    color: white;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.28);
+    position: relative;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #a5d6a7 0%, #66bb6a 50%, #a5d6a7 100%);
+  }
+  .logo {
+    width: 54px; height: 54px;
+    background: rgba(255,255,255,0.14);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.22);
+  }
+  .title-block h1 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    line-height: 1.3;
+  }
+  .title-block p {
+    font-size: 12.5px;
+    opacity: 0.8;
+    margin-top: 3px;
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar {
+    background: var(--green-dark);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .progress-bar::-webkit-scrollbar { display: none; }
+  .progress-step {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    gap: 8px;
+  }
+  .progress-step.active { color: white; }
+  .progress-step.done   { color: #a5d6a7; }
+  .progress-step-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800;
+    flex-shrink: 0;
+  }
+  .progress-step.active .progress-step-num { background: #66bb6a; }
+  .progress-step.done   .progress-step-num { background: #43a047; }
+  .progress-sep { color: rgba(255,255,255,0.2); padding: 0 2px; }
+
+  /* ===== CONTAINER ===== */
+  .container {
+    max-width: 1020px;
+    margin: 26px auto;
+    padding: 0 16px;
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 24px 28px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .card h2 {
+    color: var(--green-dark);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--green-light);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-step-badge {
+    width: 28px; height: 28px;
+    background: var(--green);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* Instructions card */
+  .card.instructions-card {
+    background: linear-gradient(135deg, #f1f8f1, #e8f5e9);
+    border-color: #c8e6c9;
+    border-right: 4px solid var(--green);
+  }
+  .how-to-list {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+  .how-to-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1;
+    min-width: 170px;
+    background: white;
+    border: 1px solid #c8e6c9;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .how-to-num {
+    width: 26px; height: 26px;
+    background: var(--green);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800;
+    flex-shrink: 0;
+  }
+  .how-to-text { font-size: 13px; color: #444; line-height: 1.45; }
+  .how-to-text strong { display: block; color: var(--green-dark); margin-bottom: 2px; }
+
+  /* ===== SECTION LABELS ===== */
+  .section-label {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 13px;
+    margin: 20px 0 10px;
+    padding: 5px 14px;
+    background: var(--accent-light);
+    border-radius: 20px;
+    display: inline-block;
+  }
+
+  /* ===== CHECKBOX ITEMS ===== */
+  .checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .checkbox-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--gray);
+    border-radius: 9px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+  .checkbox-item:hover {
+    background: #edf7ed;
+    border-color: #a5d6a7;
+  }
+  .checkbox-item.checked {
+    background: var(--green-light);
+    border-color: var(--green-mid);
+  }
+  /* Custom styled checkbox */
+  .checkbox-item input[type="checkbox"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px; height: 20px;
+    min-width: 20px;
+    border: 2px solid #bbb;
+    border-radius: 5px;
+    background: white;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.14s;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 13px;
+  }
+  .checkbox-item input[type="checkbox"]:checked {
+    background-color: var(--green);
+    border-color: var(--green);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 8.5L6.5 12L13 5' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  .checkbox-item:hover input[type="checkbox"]:not(:checked) {
+    border-color: var(--green-mid);
+  }
+  .checkbox-item label {
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #2d3a2d;
+  }
+  .checkbox-item.checked label { color: var(--green-dark); font-weight: 500; }
+
+  /* ===== NOTE BOX ===== */
+  .note {
+    font-size: 13.5px;
+    color: #5a4200;
+    background: #fffde7;
+    border: 1px solid #ffe082;
+    border-right: 4px solid #ffc107;
+    border-radius: 8px;
+    padding: 11px 16px;
+    margin: 14px 0;
+    line-height: 1.6;
+  }
+
+  /* ===== GENERATE BUTTON ===== */
+  .btn-wrap { text-align: center; margin: 28px 0 10px; }
+  .btn-generate {
+    background: linear-gradient(135deg, #2e7d32, #43a047);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 18px rgba(46,125,50,0.42);
+    letter-spacing: 0.2px;
+  }
+  .btn-generate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 22px rgba(46,125,50,0.5);
+  }
+  .btn-generate:active { transform: translateY(0); }
+  .btn-counter {
+    background: rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 2px 11px;
+    font-size: 13px;
+    font-weight: 700;
+    min-width: 30px;
+    text-align: center;
+  }
+
+  /* ===== RESET / PRINT ===== */
+  .btn-reset {
+    background: white;
+    color: #444;
+    border: 1.5px solid #ccc;
+    padding: 10px 22px;
+    font-size: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .btn-reset:hover { background: #f5f5f5; border-color: #aaa; }
+  .btn-print {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-print:hover { background: #0d47a1; }
+
+  /* ===== RESULTS ===== */
+  #results { display: none; }
+  .results-header {
+    background: linear-gradient(135deg, #1b5e20, #2e7d32);
+    color: white;
+    padding: 22px 28px;
+    border-radius: 14px 14px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .results-header h2 {
+    font-size: 18px;
+    margin: 0; border: none; padding: 0;
+    color: white;
+  }
+  .results-meta { font-size: 13px; opacity: 0.8; margin-top: 5px; }
+  .results-actions { display: flex; gap: 10px; flex-shrink: 0; }
+  .summary-box {
+    background: var(--green-light);
+    border: 1px solid #c8e6c9;
+    border-top: none;
+    border-radius: 0 0 14px 14px;
+    padding: 15px 28px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .summary-box strong { color: var(--green-dark); }
+  .aspects-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--green);
+    color: white;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  /* ===== STAGE SECTIONS ===== */
+  .stage-section {
+    margin-bottom: 14px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.09);
+  }
+  .stage-header {
+    padding: 14px 20px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    color: white;
+    transition: filter 0.15s;
+    gap: 12px;
+  }
+  .stage-header:hover { filter: brightness(1.08); }
+  .stage-header-right { display: flex; align-items: center; gap: 10px; }
+  .stage-num {
+    width: 30px; height: 30px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800;
+    flex-shrink: 0;
+    border: 1.5px solid rgba(255,255,255,0.3);
+  }
+  .stage-count {
+    background: rgba(255,255,255,0.22);
+    border-radius: 12px;
+    padding: 3px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .stage-chevron { font-size: 13px; transition: transform 0.25s; opacity: 0.85; }
+  .stage-header.collapsed .stage-chevron { transform: rotate(-90deg); }
+  .stage-content {
+    background: white;
+    border: 1px solid var(--border);
+    border-top: none;
+  }
+
+  /* ===== ASPECT ROWS ===== */
+  .aspect-row {
+    padding: 13px 22px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: background 0.1s;
+  }
+  .aspect-row:hover { background: #fafdf8; }
+  .aspect-row:last-child { border-bottom: none; }
+  .aspect-row:nth-child(even) { background: #fdfdfd; }
+  .aspect-row:nth-child(even):hover { background: #fafdf8; }
+  .aspect-checkbox {
+    margin-top: 3px;
+    width: 17px; height: 17px;
+    accent-color: var(--green);
+    flex-shrink: 0; cursor: pointer;
+  }
+  .aspect-label {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    border: 1px solid #c8e6c9;
+    white-space: normal;
+    flex-shrink: 0;
+    max-width: 150px;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .aspect-req {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #333;
+    flex: 1;
+    white-space: pre-line;
+  }
+  .no-req {
+    padding: 13px 22px;
+    color: #aaa;
+    font-size: 13.5px;
+    font-style: italic;
+    background: #fafafa;
+  }
+
+  /* ===== MAIN PLAN SECTION ===== */
+  .main-plan-section {
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-right: 4px solid #ffc107;
+    border-radius: 10px;
+    padding: 14px 20px;
+    margin-bottom: 18px;
+  }
+  .main-plan-section h3 {
+    font-size: 13.5px;
+    color: #856404;
+    margin-bottom: 10px;
+    font-weight: 700;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .main-plan-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 5px 0;
+    font-size: 14px;
+  }
+
+  /* ===== MISC ===== */
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: #aaa;
+    font-size: 15px;
+  }
+  .empty-state .icon { font-size: 52px; margin-bottom: 12px; display: block; }
+  .alert-box {
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-right: 4px solid #ffc107;
+    border-radius: 10px;
+    padding: 13px 18px;
+    margin-bottom: 18px;
+    font-size: 14px;
+  }
+
+  /* ===== ROLES TABLE ===== */
+  .roles-section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .roles-section-header {
+    background: linear-gradient(135deg, #1b5e20, #2e7d32);
+    color: white;
+    padding: 13px 22px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+  .roles-section-header:hover { filter: brightness(1.08); }
+  .roles-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .roles-table th {
+    background: #f1f8f1;
+    padding: 10px 16px;
+    text-align: right;
+    font-weight: 700;
+    border-bottom: 2px solid var(--border);
+    color: #2d3a2d;
+  }
+  .roles-table td {
+    padding: 9px 16px;
+    border-bottom: 1px solid #eef3ee;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .roles-table tr:last-child td { border-bottom: none; }
+  .roles-table tr:hover td { background: #f5fbf5; }
+  .role-tag {
+    display: inline-block;
+    border-radius: 10px;
+    padding: 2px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    margin: 2px 3px;
+    white-space: nowrap;
+  }
+  .role-ministry  { background: #e8f5e9; color: #1b5e20; border: 1px solid #c8e6c9; }
+  .role-envunit   { background: #e3f2fd; color: #0d47a1; border: 1px solid #bbdefb; }
+  .role-institute { background: #f3e5f5; color: #4a148c; border: 1px solid #e1bee7; }
+  .role-committee { background: #fff8e1; color: #e65100; border: 1px solid #ffe082; }
+  .role-na        { background: #fafafa; color: #9e9e9e; border: 1px solid #e0e0e0; font-style: italic; }
+  .resp-badge {
+    display: inline-block;
+    border-radius: 8px;
+    padding: 1px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 4px;
+    white-space: nowrap;
+  }
+  .no-env-unit-note {
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 13px;
+    margin: 0 22px 14px;
+    color: #664d03;
+  }
+
+  /* ===== TABS & VIEWS ===== */
+  .view-tabs {
+    display: flex;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px 12px 0 0;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  .view-tab {
+    flex: 1;
+    padding: 13px 14px;
+    text-align: center;
+    background: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: #777;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .view-tab:hover { background: #f5f8f5; color: var(--green-dark); }
+  .view-tab.active {
+    color: var(--green-dark);
+    border-bottom-color: var(--green);
+    background: #f8fbf8;
+  }
+  .view-container {
+    background: white;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .view-body { display: none; }
+  .view-body.active { display: block; }
+
+  /* ===== ROLE FILTER BAR ===== */
+  .role-filter-bar {
+    background: linear-gradient(135deg, #f8fbf8, #f1f8f1);
+    border: 1.5px solid #c8e6c9;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .role-filter-bar label { font-size: 13px; font-weight: 700; color: var(--green-dark); }
+  .role-filter-bar select {
+    padding: 7px 12px;
+    font-size: 14px;
+    border: 1.5px solid #c8e6c9;
+    border-radius: 7px;
+    background: white;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--green-dark);
+    font-weight: 600;
+  }
+  .role-stats {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-right: auto;
+  }
+  .role-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .role-stat:hover { border-color: var(--green); }
+  .role-stat strong { color: var(--green-dark); }
+
+  /* ===== TASK CARD ===== */
+  .task-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-right: 4px solid #999;
+    border-radius: 10px;
+    margin: 10px 0;
+    overflow: hidden;
+    transition: all 0.15s;
+  }
+  .task-card:hover { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+  .task-card.done { opacity: 0.55; background: #fafafa; }
+  .task-card.done .task-field-content { text-decoration: line-through; color: #888; }
+  .task-card-header {
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #fafdf8;
+    border-bottom: 1px solid #eef3ee;
+  }
+  .task-checkbox {
+    width: 19px; height: 19px;
+    accent-color: var(--green);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .task-actors { display: flex; gap: 4px; flex-wrap: wrap; }
+  .task-aspect-tag {
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 3px 11px;
+    border-radius: 12px;
+    border: 1px solid #c8e6c9;
+  }
+  .task-stage-info {
+    margin-right: auto;
+    font-size: 12.5px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .task-stage-num {
+    width: 22px; height: 22px;
+    background: #e0e7e0;
+    color: #444;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .task-body { padding: 12px 16px; }
+  .task-field {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 9px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    padding: 6px 0;
+    border-bottom: 1px dashed #f0f0f0;
+  }
+  .task-field:last-child { border-bottom: none; margin-bottom: 0; }
+  .task-field-label {
+    flex-shrink: 0;
+    font-weight: 700;
+    color: var(--green-dark);
+    font-size: 12.5px;
+    width: 90px;
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    padding-top: 1px;
+  }
+  .task-field-content { flex: 1; color: #2d3a2d; }
+  .task-bullet {
+    padding: 1px 0;
+    position: relative;
+    padding-right: 14px;
+  }
+  .task-bullet::before {
+    content: '◆';
+    color: var(--green-mid);
+    position: absolute;
+    right: 0; top: 0;
+    font-size: 9px;
+    line-height: 1.8;
+  }
+  .task-tag-chip {
+    display: inline-block;
+    background: #e8f5e9;
+    border: 1px solid #c8e6c9;
+    color: var(--green-dark);
+    border-radius: 6px;
+    padding: 2px 9px;
+    margin: 2px 3px 2px 0;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .task-auth-chip {
+    background: #e3f2fd;
+    border-color: #bbdefb;
+    color: #0d47a1;
+  }
+  .task-empty-field { color: #aaa; font-style: italic; font-size: 12.5px; }
+
+  /* === Actor border colors === */
+  .task-card.actor-institute  { border-right-color: #7b1fa2; }
+  .task-card.actor-envunit    { border-right-color: #1565c0; }
+  .task-card.actor-ministry   { border-right-color: var(--green); }
+  .task-card.actor-committee  { border-right-color: #ef6c00; }
+  .task-card.actor-consultant { border-right-color: #5d4037; }
+  .task-card.actor-applicant  { border-right-color: #546e7a; }
+
+  /* === New actor tags === */
+  .role-applicant  { background:#eceff1; color:#263238; border:1px solid #cfd8dc; }
+  .role-consultant { background:#efebe9; color:#3e2723; border:1px solid #d7ccc8; }
+
+  /* ===== ASPECT TIMELINE (by-aspect view) ===== */
+  .aspect-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 12px 0;
+    overflow: hidden;
+  }
+  .aspect-card-header {
+    background: linear-gradient(135deg, #f1f8f1, #e8f5e9);
+    padding: 14px 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #c8e6c9;
+  }
+  .aspect-card-header:hover { filter: brightness(0.97); }
+  .aspect-card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--green-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .aspect-card-progress {
+    font-size: 12px;
+    color: #555;
+    background: white;
+    padding: 3px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .aspect-timeline {
+    padding: 14px 18px 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    background: #fafdf8;
+    border-bottom: 1px solid #eef3ee;
+  }
+  .timeline-step {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    background: white;
+    color: #aaa;
+    border-radius: 8px;
+    border: 1.5px solid #e0e7e0;
+    font-weight: 600;
+    font-size: 11.5px;
+    text-align: center;
+    min-width: 90px;
+  }
+  .timeline-step.has-task {
+    background: var(--green-light);
+    color: var(--green-dark);
+    border-color: var(--green-mid);
+  }
+  .timeline-step.done {
+    background: var(--green);
+    color: white;
+    border-color: var(--green-dark);
+  }
+  .timeline-arrow { color: #bbb; font-size: 11px; }
+  .aspect-tasks-container { padding: 8px 14px 14px; }
+
+  /* ===== PWA INSTALL BANNER ===== */
+  #install-banner {
+    display: none;
+    background: #e8f5e9;
+    border-bottom: 2px solid #a5d6a7;
+    padding: 10px 24px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--green-dark);
+    flex-wrap: wrap;
+  }
+  #install-banner.visible { display: flex; }
+  #install-banner .install-text { display: flex; align-items: center; gap: 8px; }
+  .btn-install {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .btn-install:hover { background: var(--green-mid); }
+  .btn-install-dismiss {
+    background: none; border: none;
+    color: #888; font-size: 20px; cursor: pointer;
+    line-height: 1; padding: 0 4px;
+  }
+
+  /* ===== PRINT ===== */
+  @media print {
+    header, .card:not(#results-card), .btn-print, .btn-reset, .btn-generate,
+    #questionnaire, .progress-bar, .btn-wrap { display: none !important; }
+    #results { display: block !important; }
+    .results-actions { display: none; }
+    .stage-content { display: block !important; }
+    body { background: white; }
+    .stage-section { page-break-inside: avoid; }
+    .container { margin: 0; max-width: 100%; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    header { padding: 16px 18px; }
+    .progress-bar { padding: 0 10px; }
+    .container { padding: 0 10px; margin: 16px auto; }
+    .card { padding: 18px 16px; }
+    .checkbox-grid { grid-template-columns: 1fr; }
+    .results-header { flex-direction: column; gap: 12px; }
+    .results-actions { width: 100%; }
+    .btn-print, .btn-reset { flex: 1; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🌿</div>
+  <div class="title-block">
+    <h1>אוגדן דרישות סביבתיות לשלבי רישוי הבנייה</h1>
+    <p>המשרד להגנת הסביבה · גרסה 2, יולי 2025 · כלי עבודה למתכננים סביבתיים וליח"ס</p>
+  </div>
+</header>
+
+<div id="install-banner">
+  <div class="install-text">
+    🌿 <strong>התקן כאפליקציה</strong> — עובדת אופליין ומופיעה על שולחן העבודה
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <button class="btn-install" id="btn-install">⬇️ התקן עכשיו</button>
+    <button class="btn-install-dismiss" id="btn-dismiss" title="סגור">×</button>
+  </div>
+</div>
+
+<div class="progress-bar" id="progress-bar">
+  <div class="progress-step active" data-step="0">
+    <span class="progress-step-num">א</span> סוג עבודות
+  </div>
+  <span class="progress-sep">›</span>
+  <div class="progress-step" data-step="1">
+    <span class="progress-step-num">ב</span> מאפייני הבקשה
+  </div>
+  <span class="progress-sep">›</span>
+  <div class="progress-step" data-step="2">
+    <span class="progress-step-num">ג</span> מיקום
+  </div>
+  <span class="progress-sep">›</span>
+  <div class="progress-step" data-step="3">
+    <span class="progress-step-num">ד</span> גורמים מטפלים
+  </div>
+  <span class="progress-sep">›</span>
+  <div class="progress-step" data-step="4">
+    <span class="progress-step-num">✓</span> תוצאות
+  </div>
+</div>
+
+<div class="container">
+
+<!-- QUESTIONNAIRE -->
+<div id="questionnaire">
+
+  <div class="card instructions-card">
+    <h2>📋 אופן השימוש</h2>
+    <div class="how-to-list">
+      <div class="how-to-step">
+        <div class="how-to-num">1</div>
+        <div class="how-to-text"><strong>סמנו מאפיינים</strong>בחרו סוגי עבודות, שימושים, מאפיינים מיוחדים ומיקום הפרויקט</div>
+      </div>
+      <div class="how-to-step">
+        <div class="how-to-num">2</div>
+        <div class="how-to-text"><strong>לחצו "צור צ'קליסט"</strong>הכלי יזהה את ההיבטים הסביבתיים הרלוונטיים אוטומטית</div>
+      </div>
+      <div class="how-to-step">
+        <div class="how-to-num">3</div>
+        <div class="how-to-text"><strong>פעלו לפי השלבים</strong>צ'קליסט מפורט לכל אחד מ-7 שלבי הרישוי, כולל אחריות גורמים</div>
+      </div>
+    </div>
+    <div class="note" style="margin-top:16px;">
+      <strong>⚠️ שים לב:</strong> בדיקה זו אינה מחליפה את הוראות התוכנית, ההנחיות המרחביות או שיקול הדעת המקצועי. בכל מקרה יש לבדוק תחילה את הוראות התוכנית החלה על המגרש.
+    </div>
+  </div>
+
+  <!-- SECTION A: Work Types -->
+  <div class="card">
+    <h2><span class="card-step-badge">א</span> <span>סוג העבודות</span></h2>
+    <div class="checkbox-grid">
+      <div class="checkbox-item">
+        <input type="checkbox" id="wt_new"> <label for="wt_new">בנייה חדשה</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="wt_demolish"> <label for="wt_demolish">הריסה ובנייה מחדש</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="wt_addition"> <label for="wt_addition">תוספת בנייה למבנה קיים</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="wt_changes"> <label for="wt_changes">שינויים שאינם תוספת שטח / שינוי רכיבים / שינוי חזית / סגירת מרפסת</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="wt_excavation"> <label for="wt_excavation">חפירה ודיפון</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="wt_demo_only"> <label for="wt_demo_only">הריסה בלבד</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="wt_roof"> <label for="wt_roof">תוספת בנייה על הגג</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION B: Project Properties -->
+  <div class="card">
+    <h2><span class="card-step-badge">ב</span> <span>מאפייני הבקשה</span></h2>
+
+    <div class="section-label">שימושי קרקע</div>
+    <div class="checkbox-grid">
+      <div class="checkbox-item">
+        <input type="checkbox" id="use_residential"> <label for="use_residential">מגורים</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="use_commercial"> <label for="use_commercial">מסחר / עסקי מזון / אולם אירועים / בית מלון</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="use_office"> <label for="use_office">משרדים / מוסדות</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="use_industry"> <label for="use_industry">תעשייה / מפעל / מתקן הנדסי</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="use_agri"> <label for="use_agri">חקלאות / לול / רפת</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="use_infra"> <label for="use_infra">תשתיות (ביוב, מים, חשמל, דרכים)</label>
+      </div>
+    </div>
+
+    <div class="section-label">מאפיינים מיוחדים</div>
+    <div class="checkbox-grid">
+      <div class="checkbox-item">
+        <input type="checkbox" id="has_basement"> <label for="has_basement">כולל בנייה בתת הקרקע / מרתף / חניון תת-קרקעי</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="has_parking"> <label for="has_parking">כולל מקומות חניה (לכלי רכב)</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="height_29"> <label for="height_29">גובה מבנה מעל 29 מטרים (נדרש גנרטור חירום)</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="height_60"> <label for="height_60">גובה מבנה מעל 45 מטרים / גובה מעל 60 מטרים / אורך מעל 90 מ' וגובה מעל 15 מ'</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="built_before_2000"> <label for="built_before_2000">הריסה / שיפוץ / תוספת למבנה שנבנה לפני שנת 2000</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="has_fireplace"> <label for="has_fireplace">כולל קמין / תנור הסקה</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="has_generator"> <label for="has_generator">כולל גנרטור חירום (מבנה הנדרש בגנרטור ע"פ חוק)</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="has_radiation"> <label for="has_radiation">כולל מקורות קרינה בלתי מייננת (אנטנות, מתקני חשמל, ציוד רפואי)</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="has_hazmat"> <label for="has_hazmat">כולל חומרים מסוכנים טעוני היתר רעלים בכמויות מתאימות</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="has_odor"> <label for="has_odor">כולל מקורות ריח (מאפייה, מטבחיים, קומפוסט, מכון טיהור שפכים, גידול בעלי חיים)</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="has_noise"> <label for="has_noise">כולל מקורות רעש או הבקשה בסמיכות למקורות רעש</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="has_emissions"> <label for="has_emissions">כולל פליטות לאוויר (תעשייה, ארובות, מתקנים מייצרי פליטות)</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="has_wastewater"> <label for="has_wastewater">מייצר שפכי תעשייה</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="has_pv"> <label for="has_pv">כולל / נדרש הכנה למתקני פוטו-וולטאיים (PV)</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="requires_green_building"> <label for="requires_green_building">נדרש בנייה ירוקה (ת"י 5281 / LEED)</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="requires_green_roof"> <label for="requires_green_roof">נדרש גג מועיל (גג ירוק/כחול/חום) ע"פ הוראות תוכנית / מדיניות ועדה</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="has_renewable_energy"> <label for="has_renewable_energy">תוכנית מפנה לנספח הערכת פוטנציאל ייצור אנרגייה מתחדשת</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="near_light_sensitive"> <label for="near_light_sensitive">הבנייה בקרבה לשטחים פתוחים / שימושים רגישים לזיהום אור (מגורים, בתי חולים)</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION C: Location -->
+  <div class="card">
+    <h2><span class="card-step-badge">ג</span> <span>מיקום ומאפייני שטח</span></h2>
+    <div class="checkbox-grid">
+      <div class="checkbox-item">
+        <input type="checkbox" id="loc_coastal"> <label for="loc_coastal">הבנייה בתחום הסביבה החופית (עד 300 מ' מקו החוף)</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="loc_contaminated"> <label for="loc_contaminated">ממוקם בשכבת הקרקעות המזוהמות (GovMap) + עבודות החודרות קרקע</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="loc_radon"> <label for="loc_radon">בתחום ועדה מקומית בירושלים / כרמיאל / ערד (גז ראדון)</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="loc_asbestos_villages"> <label for="loc_asbestos_villages">ביישובי מערב הגליל (מזרעה, יחיעם, בוסתן הגליל, בן עמי, בצת, גאתון, כברי, ראש הנקרה, לימן, נס עמים, נתיב השיירה, סער, עברון, נהריה)</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="loc_nature"> <label for="loc_nature">חופף / גובל בשטחים מוגנים (תמ"א 1) או בשכבת האינטרס של רשות הטבע והגנים (GovMap)</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION D: Responsible Parties -->
+  <div class="card">
+    <h2><span class="card-step-badge">ד</span> <span>גורמים מטפלים בתחום</span></h2>
+    <div class="note">
+      <strong>על פי נוהל פעילות יחידות סביבתיות בהליך רישוי בנייה:</strong>
+      לא בכל רשות קיימת יחידה סביבתית. בהיעדר יחידה סביבתית או איגוד ערים — הטיפול ייעשה מול המשרד להגנת הסביבה ישירות.
+    </div>
+    <div class="checkbox-grid">
+      <div class="checkbox-item">
+        <input type="checkbox" id="has_env_unit">
+        <label for="has_env_unit">
+          <strong>יש יחידה סביבתית / איגוד ערים פעיל בתחום</strong><br>
+          <span style="font-size:12px;color:#666;">(יחידה עירונית, אזורית, או איגוד ערים לאיכות הסביבה)</span>
+        </label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="has_inspection_institute">
+        <label for="has_inspection_institute">
+          <strong>המבנה חייב בבקרת מכון בקרה</strong><br>
+          <span style="font-size:12px;color:#666;">(מגורים חדש, 2 קומות ומעלה, עד 29 מ', 6 יח"ד ומעלה — תיקון 122 מיוני 2021)</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-wrap">
+    <button class="btn-generate" onclick="generateChecklist()" id="btn-generate">
+      ⚙️ צור צ'קליסט דרישות סביבתיות
+      <span class="btn-counter" id="selection-counter">0</span>
+    </button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results">
+  <div class="card" id="results-card" style="padding:0; overflow:hidden;">
+    <div class="results-header">
+      <div>
+        <h2>צ'קליסט דרישות סביבתיות לפי שלבי הרישוי</h2>
+        <div class="results-meta" id="results-meta"></div>
+      </div>
+      <div class="results-actions">
+        <button class="btn-print" onclick="window.print()">🖨️ הדפסה</button>
+        <button class="btn-reset" onclick="resetForm()">← חזרה לשאלון</button>
+      </div>
+    </div>
+    <div class="summary-box" id="summary-box"></div>
+  </div>
+
+  <div id="results-body"></div>
+</div>
+
+</div><!-- end container -->
+
+<script>
+// ============================================================
+// DATA: 27 environmental aspects
+// Each has: name, trigger(answers), stages obj, primaryPlan
+// ============================================================
+
+const STAGE_KEYS = ['info','application','spatial','design','workStart','construction','completion'];
+const STAGE_NAMES = {
+  info:         'שלב המידע (כולל מידע מפורט)',
+  application:  'תנאי להגשת בקשה להיתר',
+  spatial:      'בקרה מרחבית',
+  design:       'בקרת תכן',
+  workStart:    'תחילת עבודות',
+  construction: 'בקרת ביצוע',
+  completion:   'תעודת גמר'
+};
+const STAGE_COLORS = {
+  info:         '#1a6b8a',
+  application:  '#7b3a8a',
+  spatial:      '#c07000',
+  design:       '#8a2222',
+  workStart:    '#1a6e4a',
+  construction: '#2e5fa3',
+  completion:   '#555'
+};
+const NA = null; // no requirement
+
+const ASPECTS = [
+  {
+    id: 1,
+    name: 'אוורור מרתפים',
+    trigger: function(a) {
+      const majorWork = a.wt_new || a.wt_demolish || a.wt_addition || a.wt_changes || a.wt_excavation;
+      return majorWork && a.has_basement;
+    },
+    stages: {
+      info: 'מסירת מענה בדבר התנאים והמסמכים הנדרשים לכל שלבי הרישוי והביצוע.\n• בנייה בתת הקרקע באזורים שאינם חשודים בזיהום קרקע ולא ברשימת ראדון, אך יש שהייה ממושכת לציבור – להתייעץ עם המשרד / יחידה סביבתית.\n• בנייה בתת הקרקע באזורים חשודים בזיהום קרקע / גז קרקע / ראדון – לפעול על פי הנחיות יועץ אוורור או מפרט איטום.\n• מרתף שאינו למגורים ללא חלונות – חלונות לא יפחתו מ-2% משטח הרצפה; ללא חלונות – תאורה ואוורור לאמכותיים לפינוי עשן.',
+      application: 'בבקשות הכוללות הוספת שימושים בתת הקרקע לפי תמ"א 1/17 – נדרשת קבלת התייחסות המשרד להגנת הסביבה / יחידה סביבתית / איגוד ערים לאמת שאין בתוספת כדי לפגוע במשתמשי המבנה והסביבה.',
+      spatial: 'עמידה בדרישות הוועדה המקומית / המרחבית אם ישנן.',
+      design: 'הצגת פתרונות אוורור בתת הקרקע על פי התוספת הראשונה לתקנות התכנון והבנייה (הקמת מכוני בקרה ודרכי עבודתם), התשע"ח-2018.',
+      workStart: 'באזורים החשודים בזיהום קרקע / זיהום גז קרקע – יש לנהוג בדומה לסעיף קרקעות מזוהמות.',
+      construction: 'באזורים החשודים בזיהום קרקע / זיהום גז קרקע – יש לנהוג בדומה לסעיף קרקעות מזוהמות.',
+      completion: 'בבקשות הנדרשות במכון בקרה – ייבדק על ידי מכון הבקרה.\nבבקשות שאינן נדרשות במכון בקרה – אישור יועץ אוורור על השלמת ביצוע אלמנטי האוורור שהוצגו בבקרת התכן (אם נדרש).'
+    },
+    primaryPlan: 'כן. יש לסמן את פתחי האוורור.'
+  },
+  {
+    id: 2,
+    name: 'איכות אוויר',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish || a.wt_addition || a.wt_changes) &&
+             (a.use_industry || a.use_infra) && a.has_emissions;
+    },
+    stages: {
+      info: 'נדרש מידע מפורט. על סמך פרטי הבקשה, אין בידינו די פרטים למסור מענה עד לקבלת:\n• בבקשה להקמת מבנה תעשייה / תשתית / מתקן הנדסי העלול לייצר פליטות – יש להגיש פרשה טכנית סביבתית למשרד להגנת הסביבה הכוללת עמידה בהנחיות נוהל בדיקת זיהום אוויר מארובה (2002) ומסמך הנחיות לקביעת גובה ארובה (ספטמבר 2013).\n• אם נדרש: מודל פיזור מזהמי אוויר (מצב קיים / מוצע / עתידי) + מפרט טכני מתקני טיפול באוויר.\n• כשמדובר במתקן טעון היתר פליטה / היתר פליטה אחוד – יש להגיש גם בקשה להיתר פליטה.',
+      application: 'הגשת התייחסות המשרד להגנת הסביבה לפרשה הטכנית הסביבתית + מכתב אישור הגשת בקשה ("אישור שלמות") מהמשרד.',
+      spatial: NA,
+      design: 'וידוא קבלת אישור שלמות מהמשרד.\nהטמעת הנחיות הפרשה הטכנית הסביבתית במסמכי התכן – לרבות ארובות ומתקני טיפול באוויר.',
+      workStart: NA,
+      construction: NA,
+      completion: 'יישום ביצוע הנחיות הפרשה הטכנית הסביבתית על פי מסמכי התכן – לרבות ביצוע ארובות ומתקני טיפול באוויר.'
+    },
+    primaryPlan: 'כן.'
+  },
+  {
+    id: 3,
+    name: 'איכות אוויר תוך מבני (ארובות)',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish || a.wt_addition) && a.use_commercial;
+    },
+    stages: {
+      info: 'מסירת מענה בדבר התנאים והמסמכים הנדרשים לכל שלבי הרישוי. לא נדרש מידע מפורט.',
+      application: NA,
+      spatial: 'סימון ארובה מקומת המסחר ועד למעל לגג העליון. הבקרה המרחבית תבדוק כיצד הארובה משפיעה על הסביבה, לרבות כיוון פליטת העשן, שימושים רגישים בסביבתה וכדומה. ניתן להיעזר בהנחיות המשרד להגנת הסביבה.',
+      design: 'ארובה מקומת המסחר ועד למעל לגג העליון. במבנים החייבים בבקרת מכון – הבדיקה תיעשה על פי מפרטי הבקרה.',
+      workStart: NA,
+      construction: NA,
+      completion: 'במבנים החייבים בבקרת מכון – הבדיקה תיעשה על פי מפרטי הבקרה.'
+    },
+    primaryPlan: 'כן.'
+  },
+  {
+    id: 4,
+    name: 'אסבסט',
+    trigger: function(a) {
+      const demolishOrRenovate = a.wt_demolish || a.wt_addition || a.wt_changes || a.wt_demo_only || a.wt_roof;
+      return demolishOrRenovate && (a.built_before_2000 || a.loc_asbestos_villages);
+    },
+    stages: {
+      info: 'מסירת מענה בדבר התנאים והמסמכים הנדרשים לכל שלבי הרישוי. לא נדרש מידע מפורט.',
+      application: 'על גבי התוכנית הראשית יש לסמן מבנים או מתקנים המיועדים להריסה / לפינוי, ומבנים העשויים אסבסט.',
+      spatial: NA,
+      design: 'על פי הבקשה הכוללת הריסה/שיפוץ/תוספת למבנה שנבנה עד 2000 – יוגש סקר אסבסט שנעשה על ידי סוקר אסבסט מורשה (ממרשם העוסקים באסבסט).\nבבקשות ביישובי מערב הגליל המפורטים – יוגש סקר אסבסט גם לבקרקע, על פי הנחיות המשרד.',
+      workStart: 'יש לפעול על פי המלצות סקר האסבסט שאושר בשלב בקרת התכן:\n1. עבודות הבנייה יחלו רק לאחר סיום הטיפול בחומרים המכילים אסבסט (פריך או צמנט).\n2. אם נדרש פינוי – יוצג אישור הטמנת אסבסט מקבלן מורשה.\n3. אם אין חובת פינוי (אסבסט-צמנט) – לפעול על פי הנחיות המשרד לצביעת לוחות אסבסט-צמנט.\n4. עבודה מצומצמת – לפי הנחיות המשרד בעניין ביצוע עבודת אסבסט מצומצמת.',
+      construction: NA,
+      completion: NA
+    },
+    primaryPlan: 'על פי תקנות התכנון והבנייה (רישוי בנייה), התשע"ו-2016.'
+  },
+  {
+    id: 5,
+    name: 'אצירת אשפה',
+    trigger: function(a) {
+      return a.wt_new || a.wt_demolish || a.wt_addition;
+    },
+    stages: {
+      info: 'מסירת כל התנאים והמסמכים הנדרשים לכל שלבי הרישוי. לא נדרש מידע מפורט.',
+      application: 'מערך אצירת האשפה ייבדק על ידי הרשות המקומית או היחידה הסביבתית (אם קיימת).',
+      spatial: NA,
+      design: NA,
+      workStart: NA,
+      construction: NA,
+      completion: 'אישור בעל ההיתר או עורך הבקשה על התקנת מערך אצירת האשפה.'
+    },
+    primaryPlan: 'כן.'
+  },
+  {
+    id: 6,
+    name: 'בידוד תרמי',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish || a.wt_addition) && !a.requires_green_building;
+    },
+    stages: {
+      info: 'מסירת כל התנאים והמסמכים הנדרשים לכל שלבי הרישוי. לא נדרש מידע מפורט.',
+      application: NA,
+      spatial: NA,
+      design: 'יש לתכנן ולבצע על פי ת"י 1045 (חלק 1) – בידוד תרמי של בניינים, או כל תקן שיבוא במקומו.',
+      workStart: NA,
+      construction: NA,
+      completion: 'אישור יועץ תרמי (אם מונה) על בנייה על פי דוח התרמי.\nבמבנים חייבי בקרת מכון – מכון הבקרה בודק תקינות הבידוד התרמי.\nבמקרים אחרים – בדיקה על ידי הרשות המקומית / יחידה סביבתית (אם קיימת).'
+    },
+    primaryPlan: 'לא.'
+  },
+  {
+    id: 7,
+    name: 'בנייה ירוקה',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish || a.wt_addition) && a.requires_green_building;
+    },
+    stages: {
+      info: 'מסירת מענה בדבר התנאים והמסמכים הנדרשים לכל שלבי הרישוי. לא נדרש מידע מפורט.',
+      application: 'אישור ממעבדה מאושרת על אחד מהאלה:\n1. עמידה בשלב מקדמי לפי ת"י 5281\n2. עמידה בשלב LEED precertification לפי LEED',
+      spatial: NA,
+      design: NA,
+      workStart: 'על פי נוהל פעילות מעבדות בנייה ירוקה בהליך רישוי בנייה (במבנים שאינם חייבים בבקרת מכון – אין דרישות סביבתיות).',
+      construction: 'על פי נוהל פעילות מעבדות בנייה ירוקה בהליך רישוי בנייה.',
+      completion: 'אישור ממעבדה מאושרת על אחד מהאלה:\n1. עמידה בשלב ב׳ לפי ת"י 5281\n2. LEED Final Design Review Decision Report שניתן לפי LEED'
+    },
+    primaryPlan: 'לא.'
+  },
+  {
+    id: 8,
+    name: 'גג מועיל',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish || a.wt_addition) && a.requires_green_roof;
+    },
+    stages: {
+      info: 'מסירת מענה בדבר התנאים והמסמכים הנדרשים לכל שלבי הרישוי. לא נדרש מידע מפורט.',
+      application: NA,
+      spatial: 'גג המבנה יתוכנן כגג מועיל (אם ישנה דרישה בהוראות התוכנית / מדיניות הוועדה / הנחיות מרחביות).',
+      design: NA,
+      workStart: NA,
+      construction: NA,
+      completion: 'אישור עורך הבקשה בדבר תכנון גג מועיל.'
+    },
+    primaryPlan: 'כן.'
+  },
+  {
+    id: 9,
+    name: 'גז ראדון',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish) && a.loc_radon &&
+             !(a.use_industry || a.use_agri || a.use_infra);
+    },
+    stages: {
+      info: 'מסירת מענה בדבר התנאים והמסמכים הנדרשים לכל שלבי הרישוי. לא נדרש מידע מפורט.',
+      application: NA,
+      spatial: NA,
+      design: 'בבקשות הרלוונטיות יש לבנות על פי מפרט ראדון המופיע באתר המשרד להגנת הסביבה.',
+      workStart: NA,
+      construction: NA,
+      completion: 'במבנים חייבי בקרת מכון – יש לפעול על פי מפרטי הבקרה.\nבמבנים שאינם חייבים – הבדיקה תיעשה על ידי הרשות המקומית / יחידה סביבתית / איגוד ערים.'
+    },
+    primaryPlan: 'כן. לציין בחתך על פי מפרט האיטום מפני ראדון.'
+  },
+  {
+    id: 10,
+    name: 'גנרטור חירום',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish || a.wt_addition) && (a.height_29 || a.has_generator);
+    },
+    stages: {
+      info: 'מסירת מענה בדבר התנאים והמסמכים הנדרשים לכל שלבי הרישוי. לא נדרש מידע מפורט.',
+      application: NA,
+      spatial: NA,
+      design: 'סימון מיקום נקודת פליטת אוויר מזוהם באמצעות פיר / צינור פליטה + סימון מרחק מינימלי מפתחי יחידות דיור (חלונות / דלתות) על פי הדרישות העירוניות / הוראות התוכנית.',
+      workStart: NA,
+      construction: NA,
+      completion: NA
+    },
+    primaryPlan: 'לא.'
+  },
+  {
+    id: 11,
+    name: 'זיהום אור',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish || a.wt_addition || a.wt_changes) && a.near_light_sensitive;
+    },
+    stages: {
+      info: 'מסירת מענה בדבר התנאים והמסמכים הנדרשים לכל שלבי הרישוי. לא נדרש מידע מפורט.',
+      application: NA,
+      spatial: 'ייבדק על ידי הרשות המקומית / יחידה סביבתית / איגוד ערים:\n• אם הבקשה עלולה לגרום לזיהום אור לשטחים פתוחים / אתרי טבע / סביבה חופית – ישולבו הנחיות לצמצום זיהום אור. במידת הצורך יוגש מפרט תאורה / תכנית פוטומטרית.\n• אם הבקשה עלולה לגרום לזיהום אור לשימושים רגישים בשטחים מבונים – ישולבו הנחיות לצמצום זיהום אור.',
+      design: NA,
+      workStart: NA,
+      construction: NA,
+      completion: '• בחשש לזיהום אור לשימושים רגישים – אישור הרשות המקומית / יחידה סביבתית / איגוד ערים על עמידה בהנחיות לצמצום זיהום אור.\n• בחשש לזיהום אור לשטחים פתוחים – אישור המשרד / רשות הטבע והגנים / הרשות המקומית.\n• אם הוגש מפרט תאורה – נדרש אישור יועץ תאורה על הטמעת דרישות המפרט.'
+    },
+    primaryPlan: 'לא.'
+  },
+  {
+    id: 12,
+    name: 'חומרים מסוכנים',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish || a.wt_addition || a.wt_changes) && a.has_hazmat;
+    },
+    stages: {
+      info: 'נדרש מידע מפורט. יש להגיש פרשה טכנית סביבתית למשרד להגנת הסביבה הכוללת:\n• ציון כמות וסוג החומרים המסוכנים\n• מיקום אחסון חומרים מסוכנים\n• הוכחת עמידה בסקר עמידה בקבילות מרחקי הפרדה\nבמפעלים חדשים: יש לבנות על פי דרישות סייסמיות הספציפיות בהוראות התוכנית.',
+      application: 'בבקשות הכוללות תוספת בנייה / שינויים הקשורים לחומרים מסוכנים:\n1. אם אין שינוי בכמויות / חומרים – אין דרישות מיוחדות.\n2. אם נדרש אחסון חומרים מסוכנים – יש להגיש פרשה טכנית ולעמוד בסקר מרחקי הפרדה.\n3. אם השינויים מרחיבים שימוש בחומרים / כמויות – יש להגיש פרשה טכנית + בקשה לשינוי היתר הרעלים.',
+      spatial: NA,
+      design: 'במבני תעשייה / מתקנים הנדסיים:\n• הגשת התייחסות המשרד להגנת הסביבה לפרשה הטכנית הסביבתית (בכולל קרקעות מזוהמות – גם התייחסות המכון הגיאולוגי).\n• עמידה בת"י 413 (פרק תעשייה) + דרישות סייסמיות המופיעות בהוראות התוכנית.',
+      workStart: NA,
+      construction: NA,
+      completion: 'במפעלים המחזיקים / משתמשים בחומרים מסוכנים – וידוא עמידה בת"י 413 (פרק תעשייה) ובנייה על פי דרישות סייסמיות הספציפיות בהוראות התוכנית.'
+    },
+    primaryPlan: 'כן.'
+  },
+  {
+    id: 13,
+    name: 'מי נגר',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish);
+    },
+    stages: {
+      info: 'מסירת מענה בדבר התנאים והמסמכים הנדרשים לכל שלבי הרישוי. לא נדרש מידע מפורט.',
+      application: NA,
+      spatial: 'אמצעי ניהול הנגר יתוכננו על פי נספח ניהול הנגר שאושר בתוכנית.',
+      design: NA,
+      workStart: NA,
+      construction: NA,
+      completion: 'הצגת פרוטוקול לתפעול ולתחזוקה של אמצעי ניהול הנגר הכלולים בהיתר הבנייה (סעיף 7.1.6.4 תמ"א 8/1 – פרק המים).'
+    },
+    primaryPlan: 'כן.'
+  },
+  {
+    id: 14,
+    name: 'מיקרו אקלים (הצללות ורוחות)',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish || a.wt_addition) && a.height_60;
+    },
+    stages: {
+      info: 'מסירת מענה בדבר התנאים והמסמכים הנדרשים לכל שלבי הרישוי. לא נדרש מידע מפורט.',
+      application: 'דוח הצללות ורוחות, אם נדרש (ואם לא הוגש בשלב התוכנית המפורטת / תוכנית הבינוי והפיתוח).',
+      spatial: NA,
+      design: 'הצגה על גבי התוכנית הראשית של האמצעים לצמצום מטרדי הרוחות, אם דוח מיקרו האקלים הצביע עליהם.',
+      workStart: NA,
+      construction: NA,
+      completion: 'אישור האחראי לביקורת על הביצוע על פי דוח ההצללות והרוחות המאושר.'
+    },
+    primaryPlan: 'כן. יש לסמן אלמנטים מבניים / צמחיים הנדרשים בדוח.'
+  },
+  {
+    id: 15,
+    name: 'מניעת מטרדים סביבתיים בעת הריסה ובנייה',
+    trigger: function(a) {
+      return a.wt_new || a.wt_demolish || a.wt_addition || a.wt_changes || a.wt_excavation || a.wt_demo_only;
+    },
+    stages: {
+      info: 'מסירת מענה בדבר התנאים והמסמכים הנדרשים לשלב בקרת הביצוע. לא נדרש מידע מפורט.',
+      application: NA,
+      spatial: NA,
+      design: NA,
+      workStart: NA,
+      construction: 'יישום הנחיות המשרד להגנת הסביבה על פי מסמך מניעת מפגעים סביבתיים בעת בנייה.',
+      completion: NA
+    },
+    primaryPlan: 'לא.'
+  },
+  {
+    id: 16,
+    name: 'מתקנים פוטו-וולטאיים (PV)',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish || a.wt_addition) && a.has_pv;
+    },
+    stages: {
+      info: 'מסירת מענה בדבר התנאים והמסמכים הנדרשים לכל שלבי הרישוי. לא נדרש מידע מפורט.',
+      application: NA,
+      spatial: 'בדיקת מיקום התקנת / הכנת מתקני PV על גבי התוכנית הראשית.',
+      design: NA,
+      workStart: NA,
+      construction: NA,
+      completion: '• במגורים – אישור על ביצוע ההכנה על פי תקנות התכנון והבנייה (בנייה בת קיימה) (תיקון), התשפ"ה-2025.\n• בשאר השימושים / צמודי קרקע – אישור על התקנת המתקנים מאת יועץ החשמל (אם מונה) / עורך הבקשה / בעל ההיתר / האחראי לביצוע.'
+    },
+    primaryPlan: 'כן.'
+  },
+  {
+    id: 17,
+    name: 'סביבה ימית וחופית',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish || a.wt_addition || a.wt_excavation) && a.loc_coastal;
+    },
+    stages: {
+      info: 'נדרש מידע מפורט. יש להגיש מסמך סביבתי לעבודות ימיות וחופיות:\n• 0-100 מ\' מקו החוף – הגשה למשרד להגנת הסביבה.\n• 100-300 מ\' מקו החוף – הגשה ליחידה הסביבתית / איגוד ערים הרלוונטי (בהיעדר – למשרד).\n• כל תשתיות (נקזים, עבודות מצוק, מתקני חוף, תשתיות אחרות) עד 300 מ\' מהחוף – הגשה למשרד להגנת הסביבה.',
+      application: 'אישור המשרד להגנת הסביבה / היחידה הסביבתית הרלוונטית למסמך הסביבתי.',
+      spatial: NA,
+      design: NA,
+      workStart: 'דיווח למשרד להגנת הסביבה שבועיים מראש על מועד תחילת העבודות (ובכל שלב מהותי) וקבלת אישור.\nבבקשות הכוללות השפלת מי תהום – הגשת היתר הזרמת שפכים לים.',
+      construction: 'ביצוע העבודות באופן שתואר ואושר על ידי המשרד / יחידה סביבתית, תוך התייחסות לשמירת הסביבה בעת העבודות ולשיקום לאחר גמר העבודה.',
+      completion: 'על פי הנחיות המסמך הסביבתי שאושר על ידי המשרד / יחידה סביבתית / איגוד ערים.'
+    },
+    primaryPlan: 'כן.'
+  },
+  {
+    id: 18,
+    name: 'פוטנציאל ייצור אנרגייה מתחדשת',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish) && a.has_renewable_energy;
+    },
+    stages: {
+      info: 'מסירת מענה בדבר התנאים והמסמכים הנדרשים לכל שלבי הרישוי. לא נדרש מידע מפורט.',
+      application: NA,
+      spatial: 'הצגת מפרט טכני הכולל: הספק מעודכן של המערכת, מיקומה המחייב על הבניין, חישוב תפוקת החשמל השנתית – על פי הנחיות להכנת נספח הערכת פוטנציאל ייצור אנרגייה מתחדשת בתוכניות.',
+      design: NA,
+      workStart: NA,
+      construction: NA,
+      completion: 'אישור יועץ חשמל (אם מונה) / עורך הבקשה / בעל ההיתר / האחראי לביצוע על יישום הנושאים שאושרו בבקרה המרחבית.'
+    },
+    primaryPlan: 'כן.'
+  },
+  {
+    id: 19,
+    name: 'פסולת בניין',
+    trigger: function(a) {
+      return a.wt_new || a.wt_demolish || a.wt_addition || a.wt_changes || a.wt_excavation || a.wt_demo_only || a.wt_roof;
+    },
+    stages: {
+      info: 'מסירת מענה בדבר התנאים והמסמכים הנדרשים לכל שלבי הרישוי. לא נדרש מידע מפורט.',
+      application: NA,
+      spatial: NA,
+      design: NA,
+      workStart: 'הצגת טופס הצהרת כמות פסולת בניין לוועדה, לרבות:\n• אומדן נפחי פסולת הבניין הצפוי במהלך ביצוע העבודות\n• הסכם התקשרות עם אתר פסולת מורשה על ידי המשרד להגנת הסביבה (על פי הנוהל המשותף למשרד ולמנהל התכנון).',
+      construction: NA,
+      completion: 'הצגת אסמכתאות בדבר פינוי פסולת הבניין במעמד אישור תחילת העבודות (על פי הנוהל המשותף למשרד ולמנהל התכנון).'
+    },
+    primaryPlan: 'לא.'
+  },
+  {
+    id: 20,
+    name: 'קמין (תנור הסקה)',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish || a.wt_addition || a.wt_changes) && a.has_fireplace;
+    },
+    stages: {
+      info: 'מסירת מענה בדבר התנאים והמסמכים הנדרשים לכל שלבי הרישוי. לא נדרש מידע מפורט.',
+      application: 'בדיקת מדיניות / הנחיות הוועדה המקומית הרלוונטית לעניין הגבלות שימוש בקמינים. יש לפעול על פי מסמך מניעת זיהום אוויר ואסבסט לצמצום מטרדי ריח וזיהום אוויר מהסקה דירתית (2011).',
+      spatial: 'ציון מיקום הקמין והארובה על גבי התוכנית הראשית + אישור מעבדה מאושרת בדבר הכוונה להתקין מתקן הסקה בדירה על פי תקנות התכנון והבנייה (בקשה להיתר, תנאיו ואגרות), תש"ל-1970 (סעיף 11.03).',
+      design: NA,
+      workStart: NA,
+      construction: NA,
+      completion: 'קבלת אישור מעבדה מאושרת בדבר התקנת מתקן הסקה בדירה על פי תקנות התכנון והבנייה (בקשה להיתר, תנאיו ואגרות), תש"ל-1970 (סעיף 11.03).'
+    },
+    primaryPlan: 'כן.'
+  },
+  {
+    id: 21,
+    name: 'קרינה בלתי מייננת',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish || a.wt_addition || a.wt_changes) && a.has_radiation;
+    },
+    stages: {
+      info: 'מסירת מענה בדבר התנאים והמסמכים הנדרשים לכל שלבי הרישוי. לא נדרש מידע מפורט.',
+      application: NA,
+      spatial: '• מבנה הכולל מקור קרינה שאינו טעון היתר הקמה / היתר סוג ויש תוכנית מפורטת – אישור ועדה מקומית / יחידה סביבתית / איגוד ערים על פי הערכת רמות חשיפה.\n• וידוא מרחקים ממקורות קרינה בלתי מייננת על פי הוראות התוכנית.',
+      design: '• בבקשות שאינן נדרשות בבנייה ירוקה – יוצג היתר הקמה / היתר סוג למכון בקרה:\n  - במתקני חשמל שאינם של חברת החשמל – אישור המשרד על מתקן טעון היתר הקמה.\n  - במתקני חברת החשמל – אישור חברת החשמל על מתקן טעון היתר סוג.\n• תכנון המבנה על פי המדריך לתכנון תשתיות בעבור מתקני חשמל לצמצום שדות מגנטיים.',
+      workStart: 'בבקשות הנדרשות בבנייה ירוקה – יוצג היתר הקמה / היתר סוג למעבדה לבנייה ירוקה.',
+      construction: NA,
+      completion: 'אישור יועץ קרינה (בעל היתר למדידות קרינה בלתי מייננת) על ביצוע אמצעי הפחתת הקרינה.'
+    },
+    primaryPlan: 'כן. יש לציין מיקום מקורות הקרינה בהלימה לדוח הערכת רמות החשיפה.'
+  },
+  {
+    id: 22,
+    name: 'קרקעות מזוהמות',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish || a.wt_excavation) && a.loc_contaminated;
+    },
+    stages: {
+      info: 'נדרש מידע מפורט. על סמך פרטי הבקשה, אין בידינו די פרטים למסור מענה עד לקבלת:\n• סקר היסטורי + תוכנית דיגום על פי פרק 7 במדיניות המשרד לקרקעות מזוהמות\n• או כל מכתב אחר מהמשרד אם כבר החלה / הסתיימה חקירת קרקע.',
+      application: 'אישור המשרד להגנת הסביבה על:\n• השלמת הסקר ההיסטורי\n• ביצוע הדיגום\n• תוכנית שיקום הקרקע המזוהמת (הכוללת במידת הצורך הנחיות ניהול סיכון / NFA להמשך הרישוי).',
+      spatial: NA,
+      design: 'אם נדרש במסגרת הנחיות ניהול הסיכון (NFA) – הצגת מפרט איטום מפני גזי קרקע על פי מסמך הנחיות למיגון מבנים מפני גזי קרקע של המשרד.\nבמבנים שאינם חייבים בבקרת מכון – ייבדק מפרט המיגון על ידי הוועדה המקומית / יחידה סביבתית / איגוד ערים.',
+      workStart: 'יש לפעול על פי הנחיות ניהול הסיכון כפי שניתנו ב-NFA:\n• עבודות שיקום חייבות בהיתר – אישור תחילת עבודות רק לאחר אישור המשרד לתוכנית השיקום.\n• לא נדרשות עבודות שיקום נוספות / אושר מפרט איטום – אישור תחילת עבודות רק לאחר אישור המשרד על השלמת הטיפול.',
+      construction: 'אם נדרש – בקרת ביצוע על פי תוכנית השלביות שאושרה על ידי המשרד עד לקבלת NFA.',
+      completion: '• אם נדרש איטום – בדיקת ביצוע האיטום מפני גזי קרקע על ידי מכון הבקרה.\n• במבנים שאינם חייבים בבקרת מכון – הנושא ייבדק על ידי היחידה הסביבתית / איגוד ערים / ועדה מקומית.'
+    },
+    primaryPlan: 'אם נדרש, יש להציג בחתך את פרט האיטום מפני גזי קרקע.'
+  },
+  {
+    id: 23,
+    name: 'ריח',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish || a.wt_addition) && a.has_odor;
+    },
+    stages: {
+      info: 'נדרש מידע מפורט. אם נדרש – תוגש פרשה טכנית / סקר ריח להתייחסות המשרד להגנת הסביבה / יחידה סביבתית / איגוד ערים.',
+      application: 'אם נדרש – הצגת התייחסות המשרד / יחידה סביבתית / איגוד ערים לפרשה הטכנית / סקר הריח.',
+      spatial: NA,
+      design: 'אם נדרש – הטמעת דרישות המשרד / יחידה סביבתית / איגוד ערים במסמכי התכן.',
+      workStart: NA,
+      construction: NA,
+      completion: 'אם נדרש – יישום דרישות המשרד / יחידה סביבתית / איגוד ערים בביצוע.'
+    },
+    primaryPlan: 'כן.'
+  },
+  {
+    id: 24,
+    name: 'רעש',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish || a.wt_addition || a.wt_changes) && a.has_noise;
+    },
+    stages: {
+      info: 'מסירת מענה בדבר התנאים והמסמכים הנדרשים לכל שלבי הרישוי. לא נדרש מידע מפורט.',
+      application: 'בדיקה בהוראות התוכנית – אם נקבעו תנאים בנושא רעש (כגון: דוח אקוסטי, הקמת קיר אקוסטי וכדומה).',
+      spatial: '1. וידוא סימון מיגונים אקוסטיים שאינם בתחום המגרש (כגון קיר אקוסטי) על גבי התוכנית הראשית, אם נדרש.\n2. וידוא סימון מיקום מערכות טכניות על פי הוראות תוכנית / מדיניות ועדה מקומית.',
+      design: 'יוגש דוח אקוסטי.',
+      workStart: NA,
+      construction: NA,
+      completion: 'יוגש דוח אקוסטי לאחר ביצוע.'
+    },
+    primaryPlan: 'כן. יש לציין מיקום המערכות והמיגונים בהלימה לדוח האקוסטי.'
+  },
+  {
+    id: 25,
+    name: 'שטחים פתוחים',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish || a.wt_addition || a.wt_excavation) && a.loc_nature;
+    },
+    stages: {
+      info: 'ייתכן שיידרש מידע מפורט. אין בידינו די פרטים למסור מענה עד לקבלת:\n• אישור / התייחסות של אחד הגופים הבאים: רשות הטבע והגנים (רט"ג), קרן קיימת לישראל (קק"ל), המשרד להגנת הסביבה, יחידה סביבתית, איגוד ערים – לפי העניין.',
+      application: 'הצגת אישור / התייחסות של: רשות הטבע והגנים, קק"ל, המשרד להגנת הסביבה, יחידה סביבתית, איגוד ערים – לפי העניין.',
+      spatial: 'הטמעת דרישות המופיעות בהוראות התוכנית / מדיניות הוועדה המקומית ומתן תנאים להמשך, במידת הצורך.',
+      design: NA,
+      workStart: 'תיאום עם: רשות הטבע והגנים (רט"ג), קק"ל, המשרד להגנת הסביבה, יחידה סביבתית, איגוד ערים – אם נדרש.',
+      construction: NA,
+      completion: 'אישור / התייחסות של: רשות הטבע והגנים, קק"ל, המשרד להגנת הסביבה, יחידה סביבתית, איגוד ערים – אם נדרש.'
+    },
+    primaryPlan: 'כן.'
+  },
+  {
+    id: 26,
+    name: 'שפכי תעשייה',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish || a.wt_addition || a.wt_changes) &&
+             a.use_industry && a.has_wastewater;
+    },
+    stages: {
+      info: 'נדרש מידע מפורט. תוגש פרשה טכנית סביבתית להתייחסות המשרד / יחידה סביבתית / איגוד ערים, הכוללת התייחסות להפרדת זרמים (נגר עילי, שפכים תעשייתיים, שפכים סניטריים) עם תשתיות נפרדות לאיסוף ולטיפול.',
+      application: 'הצגת התייחסות המשרד / יחידה סביבתית / איגוד ערים לפרשה הטכנית הסביבתית.',
+      spatial: NA,
+      design: 'הטמעת דרישות המשרד / יחידה סביבתית / איגוד ערים במסמכי התכן.',
+      workStart: NA,
+      construction: NA,
+      completion: 'יישום דרישות המשרד / יחידה סביבתית / איגוד ערים בביצוע.'
+    },
+    primaryPlan: 'כן.'
+  },
+  {
+    id: 27,
+    name: 'תשתית לטעינת רכבים חשמליים',
+    trigger: function(a) {
+      return (a.wt_new || a.wt_demolish) && a.has_parking;
+    },
+    stages: {
+      info: 'מסירת מענה בדבר התנאים והמסמכים הנדרשים לכל שלבי הרישוי. לא נדרש מידע מפורט.',
+      application: NA,
+      spatial: 'אישור הוועדה המקומית / יחידה סביבתית על תשתית לעמדות הטעינה לרכב חשמלי, על פי הנחיות רשות החשמל.\nהצגת הכנה לעמדות טעינה לרכב חשמלי על גבי תוכנית ראשית, על פי תקנות התכנון והבנייה (התקנת מקומות חניה), התשמ"ג-1983 / הוראות תוכנית / מדיניות ועדה מקומית.',
+      design: NA,
+      workStart: NA,
+      construction: NA,
+      completion: 'אישור יועץ חשמל (אם מונה) על התקנת מערכת טעינה לרכב חשמלי על פי הנדרש בתיק המידע.'
+    },
+    primaryPlan: 'כן.'
+  }
+];
+
+// ============================================================
+// ROLES DATA (from planning_construction-licensing.docx)
+// ============================================================
+
+const STAGE_ROLES = {
+  info: {
+    institute: null,
+    envUnit: 'ממסרת מידע בדבר דרישות והנחיות סביבתיות, לפי מהות הבקשה ושיקול הדעת',
+    ministry: 'ממסר מידע סביבתי — כאשר הבקשה בשכבת המידע של המשרד, או בהיעדר יחידה סביבתית',
+    committee: 'שולחת את הבקשה למידע לגורמים הרלוונטיים; מידען הוועדה מוסיף מידע לגבי צורך בחוות דעת סביבתית',
+    label: 'שלב המידע'
+  },
+  application: {
+    institute: null,
+    envUnit: 'אם נדרשת חוות דעת סביבתית — מאשרת אותה (מהנדס); תנאי סף לקליטת הבקשה',
+    ministry: 'מאשר פרשות טכניות, מסמכים סביבתיים ומכתבי "אישור שלמות" הנדרשים כתנאי להגשה',
+    committee: 'בודקת עמידה בתנאי הסף לקליטת הבקשה להיתר, כולל הגשת חוות הדעת הסביבתית',
+    label: 'תנאי להגשת בקשה להיתר'
+  },
+  spatial: {
+    institute: null,
+    envUnit: 'נציג היחידה הסביבתית בודק נושאים סביבתיים מרחביים — לפי נוהל עבודה פנימי עם מחלקת הרישוי',
+    ministry: 'מטפל בנושאים הסביבתיים המרחביים הנמצאים בסמכותו (חוף, שטחים מוגנים, קרקעות מזוהמות)',
+    committee: 'בסיום הבקרה המרחבית — מתקבלת החלטת הוועדה לאישור/דחייה; בודק היתרים בודק נושאים סביבתיים',
+    label: 'בקרה מרחבית'
+  },
+  design: {
+    institute: 'מכון הבקרה עורך בקרת תכן על כלל נושאי התכן — כולל נושאים סביבתיים לפי הנחיות תיק המידע ומפרטי הבקרה; חוות דעת מסכמת תקינה — תנאי להיתר',
+    envUnit: 'נושאים שאינם בתחום מפרטי מכון הבקרה ייבדקו על ידי היחידה הסביבתית',
+    ministry: 'לא מעורב ישירות בשלב זה — דרישותיו כבר שולבו בתנאי ההיתר',
+    committee: 'מקבלת חוות דעת מסכמת תקינה ממכון הבקרה — תנאי להוצאת היתר הבנייה',
+    label: 'בקרת תכן'
+  },
+  workStart: {
+    institute: 'מכון הבקרה עורך בקרה על תוכניות העבודה; בתום הבקרה מעביר הודעת התקשרות וקליטת בקשה לבקרת ביצוע',
+    envUnit: 'בודקת תנאים סביבתיים שנקבעו בהיתר ואינם בתחום מכון הבקרה — לפי נוהל עבודה פנימי',
+    ministry: 'מאשר תחילת עבודות בנושאים הדורשים אישורו (קרקעות מזוהמות, סביבה חופית)',
+    committee: 'מנפיקה אישור תחילת עבודות לאחר קבלת הודעת מכון הבקרה',
+    label: 'תחילת עבודות'
+  },
+  construction: {
+    institute: 'מנהל בקרת ביצוע לפי תוכנית ביקורים שנקבעה באישור תחילת עבודות — כולל נושאים סביבתיים הקבועים בתקנות; חוות דעת מסכמת תקינה — תנאי לתעודת גמר',
+    envUnit: 'בודקת נושאים סביבתיים שאינם קבועים בתקנות מכוני הבקרה — לפי היתר וחוות דעתה משלב הבקרה המרחבית; תנאי לתעודת גמר',
+    ministry: 'בקרת ביצוע בנושאים הדורשים פיקוחו (חוף, קרקעות מזוהמות, הנחיות NFA)',
+    committee: 'מקבלת חוות דעת מסכמת ממכון הבקרה וחוות דעת מהיחידה הסביבתית',
+    label: 'בקרת ביצוע'
+  },
+  completion: {
+    institute: 'חוות דעת מסכמת תקינה לבקרת ביצוע — תנאי להוצאת תעודת גמר',
+    envUnit: 'אישור עמידה בתנאים הסביבתיים שנקבעו — תנאי לתעודת גמר',
+    ministry: 'מאשר יישום תנאים סביבתיים מסוימים (פרשות טכניות, קרקעות מזוהמות, סביבה חופית)',
+    committee: 'מנפיקה תעודת גמר לאחר קבלת כל האישורים',
+    label: 'תעודת גמר'
+  }
+};
+
+function getRoleTag(roleKey) {
+  const map = {
+    ministry:  { cls: 'role-ministry',  label: 'משרד להגנ"ס' },
+    envUnit:   { cls: 'role-envunit',   label: 'יחידה סביבתית / איגוד ערים' },
+    institute: { cls: 'role-institute', label: 'מכון בקרה' },
+    committee: { cls: 'role-committee', label: 'ועדה מקומית' }
+  };
+  const r = map[roleKey];
+  return `<span class="role-tag ${r.cls}">${r.label}</span>`;
+}
+
+function buildRolesTable(answers) {
+  const hasInstitute = answers.has_inspection_institute;
+  const hasEnvUnit   = answers.has_env_unit;
+
+  let rows = '';
+  STAGE_KEYS.forEach(key => {
+    const r = STAGE_ROLES[key];
+    let actors = [];
+
+    // Ministry always active for info/application/completion stages for env matters
+    if (r.ministry) actors.push(`<div>${getRoleTag('ministry')} ${r.ministry}</div>`);
+
+    if (hasInstitute && r.institute)
+      actors.push(`<div>${getRoleTag('institute')} ${r.institute}</div>`);
+
+    if (hasEnvUnit && r.envUnit)
+      actors.push(`<div>${getRoleTag('envUnit')} ${r.envUnit}</div>`);
+    else if (!hasEnvUnit && r.envUnit)
+      actors.push(`<div>${getRoleTag('ministry')} <em>(בהיעדר יחידה סביבתית)</em> ${r.envUnit}</div>`);
+
+    if (r.committee) actors.push(`<div>${getRoleTag('committee')} ${r.committee}</div>`);
+
+    rows += `<tr>
+      <td style="font-weight:700; white-space:nowrap; color:var(--accent);">${r.label}</td>
+      <td>${actors.join('')}</td>
+    </tr>`;
+  });
+
+  return `
+    <div class="roles-section">
+      <div class="roles-section-header" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display==='none'?'block':'none'; this.querySelector('.stage-chevron').style.transform = this.nextElementSibling.style.display==='none'?'rotate(-90deg)':'';">
+        👥 חלוקת אחריות גורמים לפי שלבי הרישוי
+        <span class="stage-chevron" style="font-size:18px; transition:transform 0.25s;">▼</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="roles-table">
+          <thead><tr>
+            <th style="width:160px;">שלב</th>
+            <th>תפקיד הגורמים</th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+// ============================================================
+// UTILITY
+// ============================================================
+
+function getAnswers() {
+  const answers = {};
+  document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    answers[cb.id] = cb.checked;
+  });
+  return answers;
+}
+
+function resetForm() {
+  document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    cb.checked = false;
+    const item = cb.closest('.checkbox-item');
+    if (item) item.classList.remove('checked');
+  });
+  document.getElementById('questionnaire').style.display = '';
+  document.getElementById('results').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============================================================
+// MAIN LOGIC
+// ============================================================
+
+function generateChecklist() {
+  const answers = getAnswers();
+
+  // Check at least one work type is selected
+  const workTypes = ['wt_new','wt_demolish','wt_addition','wt_changes','wt_excavation','wt_demo_only','wt_roof'];
+  if (!workTypes.some(wt => answers[wt])) {
+    alert('אנא בחרו לפחות סוג עבודה אחד בשלב א׳.');
+    return;
+  }
+
+  // Find applicable aspects
+  const applicable = ASPECTS.filter(asp => asp.trigger(answers));
+
+  if (applicable.length === 0) {
+    alert('על פי הנתונים שהוזנו, לא זוהו היבטים סביבתיים רלוונטיים. אנא ודאו שהמידע הוזן כראוי.');
+    return;
+  }
+
+  // Build output
+  renderResults(answers, applicable);
+
+  document.getElementById('questionnaire').style.display = 'none';
+  document.getElementById('results').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Determine which actor handles a given stage based on project context
+function getStageActor(stageKey, answers) {
+  const hasInstitute = answers.has_inspection_institute;
+  const hasEnvUnit   = answers.has_env_unit;
+
+  // Per the nohel: inspection institute handles design/workStart/construction for eligible buildings
+  const instituteStages = ['design', 'workStart', 'construction', 'completion'];
+  if (hasInstitute && instituteStages.includes(stageKey)) {
+    if (hasEnvUnit)
+      return { cls: 'role-institute', label: 'מכון בקרה + יחידה סביבתית' };
+    return { cls: 'role-institute', label: 'מכון בקרה + ועדה מקומית' };
+  }
+  if (stageKey === 'info' || stageKey === 'application') {
+    if (hasEnvUnit)
+      return { cls: 'role-envunit', label: 'יחידה סביבתית / משרד להגנ"ס' };
+    return { cls: 'role-ministry', label: 'משרד להגנת הסביבה' };
+  }
+  if (stageKey === 'spatial') {
+    if (hasEnvUnit)
+      return { cls: 'role-envunit', label: 'יחידה סביבתית / ועדה מקומית' };
+    return { cls: 'role-committee', label: 'ועדה מקומית / משרד להגנ"ס' };
+  }
+  // workStart / construction / completion without institute
+  if (hasEnvUnit)
+    return { cls: 'role-envunit', label: 'יחידה סביבתית / ועדה מקומית' };
+  return { cls: 'role-ministry', label: 'ועדה מקומית / משרד להגנ"ס' };
+}
+
+// ============================================================
+// TASK MODEL — pure data layer
+// ============================================================
+
+const ACTOR_META = {
+  institute:  { label: 'מכון בקרה',         cls: 'role-institute',  shortLabel: 'מכון בקרה' },
+  envunit:    { label: 'יחידה סביבתית',     cls: 'role-envunit',    shortLabel: 'יח״ס' },
+  ministry:   { label: 'משרד להגנ״ס',       cls: 'role-ministry',   shortLabel: 'משרד' },
+  committee:  { label: 'ועדה מקומית',       cls: 'role-committee',  shortLabel: 'ועדה' },
+  consultant: { label: 'יועץ / מעבדה',      cls: 'role-consultant', shortLabel: 'יועץ' },
+  applicant:  { label: 'עורך הבקשה / מבקש', cls: 'role-applicant',  shortLabel: 'מבקש' }
+};
+
+const ACTOR_PATTERNS = [
+  { actor: 'institute',  re: /מכון\s*ה?בקרה|המכון\b|מכוני\s*בקרה/ },
+  { actor: 'envunit',    re: /יחיד[הת]\s*ה?סביבתית|איגוד\s*ערים|היחידה\s*הסביבתית/ },
+  { actor: 'ministry',   re: /משרד\s*ה?להגנת\s*הסביבה|המשרד\s*להגנ"ס|המשרד\b|להגנת\s*הסביבה/ },
+  { actor: 'committee',  re: /ועד[הת]\s*ה?מקומית|הוועדה|מהנדס\s*הוועדה|הבקרה\s*ה?מרחבית/ },
+  { actor: 'consultant', re: /יועץ\s|מעבדה|סוקר\s|מעבדות\s+(?:בנייה|מאושרות)/ },
+  { actor: 'applicant',  re: /עורך\s*הבקשה|בעל\s*ההיתר|מבקש\s*ההיתר|האחראי\s*לביקורת/ }
+];
+
+function extractActors(text) {
+  if (!text) return [];
+  const found = new Set();
+  ACTOR_PATTERNS.forEach(p => { if (p.re.test(text)) found.add(p.actor); });
+  return [...found];
+}
+
+const DOC_PATTERNS = [
+  /סקר\s+\S+(?:\s+\S+){0,2}/g,
+  /דוח\s+\S+(?:\s+\S+){0,2}/g,
+  /חוות\s+דעת(?:\s+סביבתית)?/g,
+  /הערכת\s+רמות\s+חשיפה/g,
+  /פרשה\s+טכנית(?:\s+סביבתית)?/g,
+  /היתר\s+(?:הקמה|סוג|פליטה|הזרמה|רעלים|זמני)/g,
+  /מפרט\s+\S+(?:\s+\S+){0,2}/g,
+  /מודל\s+פיזור(?:\s+\S+)?/g,
+  /אישור\s+(?:יועץ|מעבדה|המשרד|חברת\s+החשמל|הטמנת\s+\S+)/g
+];
+
+function extractDocuments(text) {
+  if (!text) return [];
+  const found = new Set();
+  DOC_PATTERNS.forEach(re => {
+    (text.match(re) || []).forEach(m => found.add(m.trim().replace(/[.,;:].*$/, '')));
+  });
+  return [...found];
+}
+
+const AUTH_PATTERNS = [
+  /תקנות\s+[^.,;\n)]+/g,
+  /חוק\s+[^.,;\n)]+/g,
+  /ת"י\s+\d+(?:\s+\(חלק\s+\d+\))?/g,
+  /תמ"א\s+\d+(?:\/\d+)*/g,
+  /מסמך\s+הנחיות[^.,;\n)]*/g,
+  /המדריך\s+ל[^.,;\n)]+/g,
+  /נוהל\s+[^.,;\n)]+/g
+];
+
+function extractAuthorities(text) {
+  if (!text) return [];
+  const found = new Set();
+  AUTH_PATTERNS.forEach(re => {
+    (text.match(re) || []).forEach(m => {
+      const cleaned = m.trim().replace(/\s+/g, ' ').slice(0, 90);
+      found.add(cleaned);
+    });
+  });
+  return [...found];
+}
+
+function buildTask(aspect, stageKey, answers) {
+  const text = aspect.stages[stageKey];
+  if (text === null || text === undefined) return null;
+
+  const defaultActor = getStageActor(stageKey, answers);
+  const defaultActorKey = defaultActor.cls.replace('role-', '');
+  const extracted = extractActors(text);
+  let actors = extracted.length ? extracted : [defaultActorKey];
+
+  // Filter consultant/applicant — they're "in the text" but not primary checkers
+  const primaryActors = actors.filter(a => !['consultant','applicant'].includes(a));
+  const primaryActor = primaryActors[0] || actors[0] || defaultActorKey;
+
+  // Bullets
+  const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+  let bullets;
+  if (lines.length > 1) {
+    bullets = lines.map(l => l.replace(/^[•\-\*]\s*/, '').replace(/^\d+\.\s*/, '').trim()).filter(Boolean);
+  } else {
+    bullets = [text];
+  }
+
+  return {
+    id: aspect.id + '-' + stageKey,
+    aspectId: aspect.id,
+    aspectName: aspect.name,
+    stageKey,
+    stageName: STAGE_NAMES[stageKey],
+    stageIdx: STAGE_KEYS.indexOf(stageKey) + 1,
+    actors,
+    primaryActor,
+    rawText: text,
+    bullets,
+    documents: extractDocuments(text),
+    authorities: extractAuthorities(text)
+  };
+}
+
+function buildAllTasks(applicable, answers) {
+  const tasks = [];
+  applicable.forEach(aspect => {
+    STAGE_KEYS.forEach(stageKey => {
+      const t = buildTask(aspect, stageKey, answers);
+      if (t) tasks.push(t);
+    });
+  });
+  return tasks;
+}
+
+// ============================================================
+// TASK STATUS (localStorage)
+// ============================================================
+
+function taskStorageKey(answers) {
+  const keys = Object.entries(answers).filter(([_,v])=>v).map(([k])=>k).sort().join('|');
+  try { return 'env-tasks-' + btoa(unescape(encodeURIComponent(keys))).slice(0,40); }
+  catch(e) { return 'env-tasks-default'; }
+}
+
+function saveTaskStatus(taskId, done) {
+  const key = taskStorageKey(window._currentAnswers || {});
+  const state = JSON.parse(localStorage.getItem(key) || '{}');
+  if (done) state[taskId] = true; else delete state[taskId];
+  localStorage.setItem(key, JSON.stringify(state));
+}
+
+function loadTaskStatus(taskId) {
+  const key = taskStorageKey(window._currentAnswers || {});
+  const state = JSON.parse(localStorage.getItem(key) || '{}');
+  return !!state[taskId];
+}
+
+function loadAllStatus() {
+  const key = taskStorageKey(window._currentAnswers || {});
+  return JSON.parse(localStorage.getItem(key) || '{}');
+}
+
+// ============================================================
+// TASK CARD RENDERER
+// ============================================================
+
+function renderTaskCard(task) {
+  const done = loadTaskStatus(task.id);
+  const actorPills = task.actors.map(a => {
+    const m = ACTOR_META[a];
+    return m ? `<span class="role-tag ${m.cls}">${m.label}</span>` : '';
+  }).join('');
+
+  const bulletsHtml = task.bullets.length === 1
+    ? `<div>${escapeHtml(task.bullets[0])}</div>`
+    : task.bullets.map(b => `<div class="task-bullet">${escapeHtml(b)}</div>`).join('');
+
+  const docsHtml = task.documents.length
+    ? task.documents.map(d => `<span class="task-tag-chip">📄 ${escapeHtml(d)}</span>`).join(' ')
+    : `<span class="task-empty-field">—</span>`;
+
+  const authHtml = task.authorities.length
+    ? task.authorities.map(a => `<span class="task-tag-chip task-auth-chip">⚖️ ${escapeHtml(a)}</span>`).join(' ')
+    : `<span class="task-empty-field">לפי שיקול הדעת הסביבתי הכללי</span>`;
+
+  return `
+    <div class="task-card actor-${task.primaryActor} ${done ? 'done' : ''}" data-task-id="${task.id}" data-actors="${task.actors.join(',')}">
+      <div class="task-card-header">
+        <input type="checkbox" class="task-checkbox" ${done ? 'checked' : ''}>
+        <div class="task-actors">${actorPills}</div>
+        <span class="task-aspect-tag">${escapeHtml(task.aspectName)}</span>
+        <div class="task-stage-info">
+          <span class="task-stage-num">${task.stageIdx}</span>
+          ${escapeHtml(task.stageName)}
+        </div>
+      </div>
+      <div class="task-body">
+        <div class="task-field">
+          <div class="task-field-label">💼 פעולה</div>
+          <div class="task-field-content">${bulletsHtml}</div>
+        </div>
+        <div class="task-field">
+          <div class="task-field-label">📄 מסמכים</div>
+          <div class="task-field-content">${docsHtml}</div>
+        </div>
+        <div class="task-field">
+          <div class="task-field-label">⚖️ סמכות</div>
+          <div class="task-field-content">${authHtml}</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ============================================================
+// VIEW RENDERERS — by role / by aspect / by stage
+// ============================================================
+
+function renderViewByRole(tasks) {
+  const role = (document.getElementById('role-filter')?.value) || 'envunit';
+  const filtered = role === 'all' ? tasks : tasks.filter(t => t.actors.includes(role));
+
+  if (filtered.length === 0) {
+    return `<div class="empty-state"><span class="icon">📭</span>אין משימות לתפקיד זה בפרויקט הנוכחי.</div>`;
+  }
+
+  // Group by stage
+  const byStage = {};
+  STAGE_KEYS.forEach(k => byStage[k] = []);
+  filtered.forEach(t => byStage[t.stageKey].push(t));
+
+  let html = '';
+  STAGE_KEYS.forEach(stageKey => {
+    const stageTasks = byStage[stageKey];
+    if (stageTasks.length === 0) return;
+    const stageName = STAGE_NAMES[stageKey];
+    const stageIdx = STAGE_KEYS.indexOf(stageKey) + 1;
+    const stageColor = STAGE_COLORS[stageKey];
+    html += `
+      <div style="margin: 18px 0 10px; display:flex; align-items:center; gap:10px;">
+        <div style="width:28px;height:28px;background:${stageColor};color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">${stageIdx}</div>
+        <h3 style="margin:0;color:${stageColor};font-size:15px;">${stageName}</h3>
+        <span style="margin-right:auto;font-size:12px;color:#888;">${stageTasks.length} משימות</span>
+      </div>
+      ${stageTasks.map(renderTaskCard).join('')}
+    `;
+  });
+
+  return html;
+}
+
+function renderRoleStats(tasks) {
+  const counts = {};
+  Object.keys(ACTOR_META).forEach(k => counts[k] = 0);
+  tasks.forEach(t => t.actors.forEach(a => counts[a] = (counts[a]||0) + 1));
+  return Object.keys(ACTOR_META).filter(k => counts[k] > 0).map(a => {
+    const m = ACTOR_META[a];
+    return `<div class="role-stat" data-role="${a}"><span class="role-tag ${m.cls}" style="font-size:10px;padding:1px 6px;">${m.shortLabel}</span><strong>${counts[a]}</strong></div>`;
+  }).join('');
+}
+
+function renderViewByAspect(tasks, applicable) {
+  let html = '';
+  applicable.forEach(aspect => {
+    const aspectTasks = tasks.filter(t => t.aspectId === aspect.id);
+    if (aspectTasks.length === 0) return;
+    const doneCount = aspectTasks.filter(t => loadTaskStatus(t.id)).length;
+
+    // Timeline
+    const timelineHtml = STAGE_KEYS.map((sk, i) => {
+      const t = aspectTasks.find(x => x.stageKey === sk);
+      const isDone = t && loadTaskStatus(t.id);
+      const cls = t ? (isDone ? 'done' : 'has-task') : 'empty';
+      const arrow = i < STAGE_KEYS.length - 1 ? '<span class="timeline-arrow">‹</span>' : '';
+      return `<div class="timeline-step ${cls}">${STAGE_NAMES[sk].split('(')[0].trim()}</div>${arrow}`;
+    }).join('');
+
+    html += `
+      <div class="aspect-card">
+        <div class="aspect-card-header" onclick="
+          const c = this.parentElement.querySelector('.aspect-tasks-container');
+          c.style.display = c.style.display === 'none' ? 'block' : 'none';
+        ">
+          <div class="aspect-card-title">🌿 ${escapeHtml(aspect.name)}</div>
+          <span class="aspect-card-progress">${doneCount}/${aspectTasks.length} משימות</span>
+        </div>
+        <div class="aspect-timeline">${timelineHtml}</div>
+        <div class="aspect-tasks-container">
+          ${aspectTasks.map(renderTaskCard).join('')}
+        </div>
+      </div>`;
+  });
+  return html;
+}
+
+function renderViewByStage(tasks, answers) {
+  let html = '';
+  STAGE_KEYS.forEach(stageKey => {
+    const stageTasks = tasks.filter(t => t.stageKey === stageKey);
+    if (stageTasks.length === 0) return;
+    const stageName = STAGE_NAMES[stageKey];
+    const stageColor = STAGE_COLORS[stageKey];
+    const stageIdx = STAGE_KEYS.indexOf(stageKey) + 1;
+
+    html += `
+      <div class="stage-section">
+        <div class="stage-header" style="background:${stageColor};" onclick="
+          const c = this.nextElementSibling;
+          c.style.display = c.style.display === 'none' ? 'block' : 'none';
+          this.classList.toggle('collapsed', c.style.display === 'none');
+        ">
+          <div class="stage-header-right">
+            <span class="stage-num">${stageIdx}</span>
+            <span>${stageName}</span>
+          </div>
+          <span style="display:flex;align-items:center;gap:8px;">
+            <span class="stage-count">${stageTasks.length} משימות</span>
+            <span class="stage-chevron">▼</span>
+          </span>
+        </div>
+        <div class="stage-content" style="padding:12px 14px;">
+          ${stageTasks.map(renderTaskCard).join('')}
+        </div>
+      </div>`;
+  });
+  return html;
+}
+
+// ============================================================
+// EVENT HANDLERS
+// ============================================================
+
+function attachResultHandlers() {
+  // Tab switching
+  document.querySelectorAll('.view-tab').forEach(tab => {
+    tab.onclick = function() {
+      document.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.view-body').forEach(v => v.classList.remove('active'));
+      this.classList.add('active');
+      document.querySelector('.view-' + this.dataset.view).classList.add('active');
+    };
+  });
+
+  // Role filter
+  const roleFilter = document.getElementById('role-filter');
+  if (roleFilter) {
+    roleFilter.onchange = function() {
+      const content = document.querySelector('.view-role-content');
+      if (content) {
+        content.innerHTML = renderViewByRole(window._currentTasks);
+        attachTaskCheckboxHandlers();
+      }
+    };
+  }
+
+  // Role stat quick-filter
+  document.querySelectorAll('.role-stat').forEach(stat => {
+    stat.onclick = function() {
+      const role = this.dataset.role;
+      if (roleFilter) {
+        roleFilter.value = role;
+        roleFilter.dispatchEvent(new Event('change'));
+      }
+    };
+  });
+
+  attachTaskCheckboxHandlers();
+}
+
+function attachTaskCheckboxHandlers() {
+  document.querySelectorAll('.task-checkbox').forEach(cb => {
+    cb.onchange = function() {
+      const card = this.closest('.task-card');
+      const taskId = card.dataset.taskId;
+      saveTaskStatus(taskId, this.checked);
+      card.classList.toggle('done', this.checked);
+      // Refresh aspect-card progress if visible
+      const aspectCard = this.closest('.aspect-card');
+      if (aspectCard) refreshAspectProgress(aspectCard);
+    };
+  });
+}
+
+function refreshAspectProgress(aspectCard) {
+  const tasks = aspectCard.querySelectorAll('.task-card');
+  const done = aspectCard.querySelectorAll('.task-card.done').length;
+  const progress = aspectCard.querySelector('.aspect-card-progress');
+  if (progress) progress.textContent = `${done}/${tasks.length} משימות`;
+  // Update timeline dots
+  const timeline = aspectCard.querySelector('.aspect-timeline');
+  if (timeline) {
+    aspectCard.querySelectorAll('.task-card').forEach((card, i) => {
+      // Map by stage index
+    });
+  }
+}
+
+function renderResults(answers, applicable) {
+  window._currentAnswers = answers;
+
+  const tasks = buildAllTasks(applicable, answers);
+  window._currentTasks = tasks;
+
+  const now = new Date().toLocaleDateString('he-IL');
+  const hasEnvUnit   = answers.has_env_unit;
+  const hasInstitute = answers.has_inspection_institute;
+
+  document.getElementById('results-meta').textContent =
+    `נוצר: ${now} | ${applicable.length} היבטים · ${tasks.length} משימות`;
+
+  // Summary box (compact)
+  const envUnitLabel = hasEnvUnit
+    ? `<span class="role-tag role-envunit">יחידה סביבתית / איגוד ערים</span> פעילה בתחום`
+    : `<span class="role-tag role-ministry">אין יחידה סביבתית</span> — פנייה למשרד ישירות`;
+  const instituteLabel = hasInstitute
+    ? `<span class="role-tag role-institute">מכון בקרה</span> מחויב`
+    : `<span class="role-tag role-na">ללא מכון בקרה</span>`;
+
+  document.getElementById('summary-box').innerHTML = `
+    <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:flex-start; width:100%;">
+      <div style="flex:1; min-width:220px;">
+        <strong>היבטים סביבתיים שזוהו:</strong>
+        <span class="aspects-count">${applicable.length}</span>
+        <p style="margin-top:8px; font-size:13px; color:#555;">${applicable.map(a => a.name).join(' • ')}</p>
+      </div>
+      <div style="flex:0 0 auto; background:white; border:1px solid var(--border); border-radius:8px; padding:10px 14px; font-size:13px; min-width:220px;">
+        <div style="font-weight:700; color:var(--green); margin-bottom:6px;">🏢 גורמים בתיק זה</div>
+        <div style="margin-bottom:4px;">${envUnitLabel}</div>
+        <div>${instituteLabel}</div>
+      </div>
+    </div>`;
+
+  const body = document.getElementById('results-body');
+  body.innerHTML = '';
+
+  // === ROLES TABLE (responsibility matrix) — at top
+  const rolesDiv = document.createElement('div');
+  rolesDiv.innerHTML = buildRolesTable(answers);
+  body.appendChild(rolesDiv);
+
+  if (!hasEnvUnit) {
+    const w = document.createElement('div');
+    w.className = 'alert-box';
+    w.innerHTML = `<strong>⚠️ אין יחידה סביבתית בתחום:</strong> כל הטיפול הסביבתי שמיוחס ליח״ס ייעשה מול <strong>המשרד להגנת הסביבה</strong> ישירות.`;
+    body.appendChild(w);
+  }
+
+  // === PRIMARY PLAN ===
+  const primaryPlanAspects = applicable.filter(a => a.primaryPlan && a.primaryPlan !== 'לא.');
+  if (primaryPlanAspects.length > 0) {
+    const pp = document.createElement('div');
+    pp.className = 'main-plan-section';
+    pp.innerHTML = `<h3>📐 נדרש להצגה בתוכנית ראשית</h3>` +
+      primaryPlanAspects.map(a => `
+        <div class="main-plan-item">
+          <span class="aspect-label">${escapeHtml(a.name)}</span>
+          <span>${escapeHtml(a.primaryPlan)}</span>
+        </div>`).join('');
+    body.appendChild(pp);
+  }
+
+  // === TABS + 3 VIEWS ===
+  const tabsHtml = `
+    <div class="view-tabs">
+      <button class="view-tab active" data-view="role">👥 לפי תפקיד</button>
+      <button class="view-tab" data-view="aspect">🌿 לפי היבט</button>
+      <button class="view-tab" data-view="stage">📋 לפי שלב</button>
+    </div>
+    <div class="view-container">
+      <div class="view-body view-role active">
+        <div class="role-filter-bar">
+          <label for="role-filter">אני:</label>
+          <select id="role-filter">
+            <option value="envunit"${hasEnvUnit ? '' : ' disabled'}>יחידה סביבתית / איגוד ערים</option>
+            <option value="ministry">משרד להגנת הסביבה</option>
+            <option value="committee">ועדה מקומית / מהנדס הוועדה</option>
+            <option value="institute"${hasInstitute ? '' : ' disabled'}>מכון בקרה</option>
+            <option value="all">הצג הכל</option>
+          </select>
+          <div class="role-stats">${renderRoleStats(tasks)}</div>
+        </div>
+        <div class="view-role-content">${renderViewByRole(tasks)}</div>
+      </div>
+      <div class="view-body view-aspect">${renderViewByAspect(tasks, applicable)}</div>
+      <div class="view-body view-stage">${renderViewByStage(tasks, answers)}</div>
+    </div>`;
+
+  const tabsWrap = document.createElement('div');
+  tabsWrap.innerHTML = tabsHtml;
+  body.appendChild(tabsWrap);
+
+  // Default role: envunit if exists, else ministry
+  const defaultRole = hasEnvUnit ? 'envunit' : 'ministry';
+  const filterEl = document.getElementById('role-filter');
+  if (filterEl) filterEl.value = defaultRole;
+
+  // Re-render the role view with the default role applied
+  const roleViewContent = document.querySelector('.view-role-content');
+  if (roleViewContent) roleViewContent.innerHTML = renderViewByRole(tasks);
+
+  attachResultHandlers();
+
+  // === FOOTER ALERT ===
+  const a = document.createElement('div');
+  a.className = 'alert-box';
+  a.style.marginTop = '16px';
+  a.innerHTML = `<strong>תזכורת מקצועית:</strong> כלי זה מסייע בזיהוי ההיבטים הסביבתיים הרלוונטיים, אך אינו מחליף בדיקת הוראות תוכנית, הנחיות מרחביות ושיקול הדעת המקצועי.<br>(<strong>מקורות:</strong> אוגדן דרישות סביבתיות גרסה 2, יולי 2025 + נוהל פעילות יחידות סביבתיות בהליך רישוי בנייה, מינהל התכנון)`;
+  body.appendChild(a);
+}
+
+// ===== PWA: Service Worker + Install Prompt =====
+(function() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (!sessionStorage.getItem('pwa-dismissed')) {
+      const banner = document.getElementById('install-banner');
+      if (banner) banner.classList.add('visible');
+    }
+  });
+  window.addEventListener('DOMContentLoaded', () => {
+    const btn     = document.getElementById('btn-install');
+    const dismiss = document.getElementById('btn-dismiss');
+    if (btn) btn.addEventListener('click', () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(() => {
+        deferredPrompt = null;
+        document.getElementById('install-banner').classList.remove('visible');
+      });
+    });
+    if (dismiss) dismiss.addEventListener('click', () => {
+      document.getElementById('install-banner').classList.remove('visible');
+      sessionStorage.setItem('pwa-dismissed', '1');
+    });
+  });
+  window.addEventListener('appinstalled', () => {
+    const banner = document.getElementById('install-banner');
+    if (banner) banner.classList.remove('visible');
+  });
+})();
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', function() {
+
+  // Sync .checked class + update counter on every checkbox change
+  document.querySelectorAll('.checkbox-item input').forEach(cb => {
+    cb.addEventListener('change', function() {
+      this.closest('.checkbox-item').classList.toggle('checked', this.checked);
+      updateCounter();
+      updateProgress();
+    });
+  });
+
+  updateCounter();
+  updateProgress();
+});
+
+function updateCounter() {
+  const count = document.querySelectorAll('#questionnaire .checkbox-item input:checked').length;
+  const el = document.getElementById('selection-counter');
+  if (el) el.textContent = count > 0 ? count + ' ✓' : '0';
+}
+
+function updateProgress() {
+  // Sections A-D: which cards have at least one checkbox checked?
+  const sections = [
+    { step: 0, ids: ['wt_new','wt_demolish','wt_addition','wt_changes','wt_excavation','wt_demo_only','wt_roof'] },
+    { step: 1, ids: ['use_residential','use_commercial','use_office','use_industry','use_agri','use_infra',
+                     'has_basement','has_parking','height_29','height_60','built_before_2000','has_fireplace',
+                     'has_generator','has_radiation','has_hazmat','has_odor','has_noise','has_emissions',
+                     'has_wastewater','has_pv','requires_green_building','requires_green_roof','has_renewable_energy','near_light_sensitive'] },
+    { step: 2, ids: ['loc_coastal','loc_contaminated','loc_radon','loc_asbestos_villages','loc_nature'] },
+    { step: 3, ids: ['has_env_unit','has_inspection_institute'] }
+  ];
+  sections.forEach(sec => {
+    const done = sec.ids.some(id => { const el = document.getElementById(id); return el && el.checked; });
+    const stepEl = document.querySelector(`.progress-step[data-step="${sec.step}"]`);
+    if (stepEl) {
+      stepEl.classList.toggle('done', done);
+      if (!done) stepEl.classList.remove('done');
+    }
+  });
+}
+</script>
+</body>
+</html>
