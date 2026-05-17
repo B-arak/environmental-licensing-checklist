@@ -893,6 +893,239 @@
     line-height: 1; padding: 0 4px;
   }
 
+  /* ===== RESPONSIBILITY MATRIX ===== */
+  .responsibility-matrix-section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .responsibility-matrix-header {
+    background: linear-gradient(135deg, #1b5e20, #2e7d32);
+    color: white;
+    padding: 13px 22px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    gap: 10px;
+  }
+  .responsibility-matrix-header:hover { filter: brightness(1.08); }
+  .responsibility-matrix-header .matrix-title {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .responsibility-matrix-header .matrix-sub {
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0.85;
+    margin-right: auto;
+  }
+  .responsibility-matrix-wrap {
+    overflow-x: auto;
+    max-height: 520px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .responsibility-matrix {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12px;
+    background: white;
+  }
+  .responsibility-matrix th,
+  .responsibility-matrix td {
+    border-bottom: 1px solid #eef3ee;
+    border-left: 1px solid #f4f6f4;
+    padding: 7px 8px;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.35;
+  }
+  .responsibility-matrix thead th {
+    background: #f1f8f1;
+    color: var(--green-dark);
+    font-weight: 700;
+    font-size: 11.5px;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    border-bottom: 2px solid var(--border);
+    white-space: normal;
+    min-width: 92px;
+  }
+  .responsibility-matrix thead th.matrix-aspect-head {
+    text-align: right;
+    min-width: 160px;
+    z-index: 4;
+    right: 0;
+    position: sticky;
+    background: #e8f5e9;
+  }
+  .responsibility-matrix tbody td.matrix-aspect-name {
+    text-align: right;
+    font-weight: 700;
+    color: var(--green-dark);
+    background: #fafdf8;
+    position: sticky;
+    right: 0;
+    z-index: 2;
+    font-size: 12.5px;
+    min-width: 160px;
+    border-left: 2px solid var(--border);
+  }
+  .responsibility-matrix tbody tr:hover td:not(.matrix-aspect-name) {
+    background: #f5fbf5;
+  }
+  .responsibility-matrix tbody tr:hover td.matrix-aspect-name {
+    background: #eaf6ea;
+  }
+  .responsibility-matrix .matrix-cell {
+    min-width: 92px;
+  }
+  .responsibility-matrix .matrix-cell-empty {
+    background: repeating-linear-gradient(135deg, #fafafa 0 6px, #f2f2f2 6px 12px);
+    color: #bbb;
+    font-style: italic;
+    font-size: 13px;
+  }
+  .responsibility-matrix .matrix-stage-num {
+    display: inline-block;
+    background: rgba(0,0,0,0.08);
+    color: inherit;
+    border-radius: 50%;
+    width: 18px; height: 18px;
+    line-height: 18px;
+    font-size: 10.5px;
+    font-weight: 800;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .responsibility-matrix .role-tag {
+    font-size: 10.5px;
+    padding: 2px 7px;
+    margin: 1px;
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.3;
+  }
+
+  /* ===== STAGE RESPONSIBILITY BAR ===== */
+  .stage-responsibility-bar {
+    background: linear-gradient(135deg, #f8fbf8, #f1f8f1);
+    border-bottom: 1px solid #c8e6c9;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+  }
+  .stage-responsibility-bar .srb-label {
+    font-weight: 700;
+    color: var(--green-dark);
+    flex-shrink: 0;
+  }
+  .stage-responsibility-bar .srb-actors {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .stage-responsibility-bar .srb-stats {
+    margin-right: auto;
+    color: #555;
+    font-size: 12px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+
+  /* ===== ASPECT RESPONSIBILITY COLUMN ===== */
+  .aspect-card-body {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+  .aspect-tasks-container { flex: 1; min-width: 0; }
+  .aspect-responsibility-column {
+    flex: 0 0 200px;
+    background: #fafdf8;
+    border-right: 1px solid #eef3ee;
+    padding: 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .aspect-responsibility-column .arc-title {
+    font-weight: 700;
+    color: var(--green-dark);
+    font-size: 12px;
+    border-bottom: 1px solid #eef3ee;
+    padding-bottom: 5px;
+    margin-bottom: 2px;
+  }
+  .aspect-responsibility-column .arc-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.35;
+    padding: 3px 0;
+    border-bottom: 1px dotted #eef3ee;
+  }
+  .aspect-responsibility-column .arc-row:last-child { border-bottom: none; }
+  .aspect-responsibility-column .arc-stage {
+    flex: 0 0 auto;
+    font-size: 11px;
+    color: #555;
+    font-weight: 600;
+    min-width: 70px;
+  }
+  .aspect-responsibility-column .arc-stage-num {
+    display: inline-block;
+    width: 16px; height: 16px;
+    line-height: 16px;
+    border-radius: 50%;
+    background: #e0e7e0;
+    color: #444;
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+    margin-left: 4px;
+  }
+  .aspect-responsibility-column .arc-actor {
+    flex: 1;
+    text-align: left;
+  }
+  .aspect-responsibility-column .arc-actor .role-tag {
+    font-size: 10.5px;
+    padding: 1px 6px;
+    margin: 0;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .aspect-responsibility-column .arc-empty {
+    color: #bbb;
+    font-style: italic;
+    font-size: 12px;
+  }
+
+  @media (max-width: 768px) {
+    .aspect-card-body { flex-direction: column; }
+    .aspect-responsibility-column {
+      flex: 1 1 auto;
+      border-right: none;
+      border-top: 1px solid #eef3ee;
+    }
+  }
+
   /* ===== PRINT ===== */
   @media print {
     header, .card:not(#results-card), .btn-print, .btn-reset, .btn-generate,
@@ -903,6 +1136,16 @@
     body { background: white; }
     .stage-section { page-break-inside: avoid; }
     .container { margin: 0; max-width: 100%; }
+    .responsibility-matrix-wrap {
+      max-height: none !important;
+      overflow: visible !important;
+    }
+    .responsibility-matrix-section { page-break-inside: avoid; }
+    .responsibility-matrix thead th { position: static; }
+    .responsibility-matrix tbody td.matrix-aspect-name { position: static; }
+    .aspect-card-body { flex-direction: row; }
+    .aspect-card { page-break-inside: avoid; }
+    .stage-responsibility-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 
   /* ===== RESPONSIVE ===== */
@@ -1783,6 +2026,80 @@ function buildRolesTable(answers) {
 }
 
 // ============================================================
+// RESPONSIBILITY MATRIX — aspects × stages
+// ============================================================
+
+function buildResponsibilityMatrix(applicable, answers) {
+  if (!applicable || applicable.length === 0) return '';
+
+  // Header row: aspect label + 7 stage columns
+  const headerCols = STAGE_KEYS.map((sk, i) => {
+    const shortName = STAGE_NAMES[sk].split('(')[0].trim();
+    return `<th class="matrix-cell" title="${escapeHtml(STAGE_NAMES[sk])}">
+      <span class="matrix-stage-num">${i+1}</span>${escapeHtml(shortName)}
+    </th>`;
+  }).join('');
+
+  // Body rows: one per applicable aspect
+  const bodyRows = applicable.map(aspect => {
+    const cells = STAGE_KEYS.map(sk => {
+      const requirement = aspect.stages[sk];
+      // NA / null → empty cell
+      if (requirement === null || requirement === undefined) {
+        return `<td class="matrix-cell matrix-cell-empty" title="לא רלוונטי בשלב זה">—</td>`;
+      }
+      // Determine actor — prefer actors extracted from text, fall back to default
+      const extracted = extractActors(requirement);
+      const primaryActors = extracted.filter(a => !['consultant','applicant'].includes(a));
+      let tagHtml = '';
+      if (primaryActors.length) {
+        tagHtml = primaryActors.map(a => {
+          const m = ACTOR_META[a];
+          return m ? `<span class="role-tag ${m.cls}">${escapeHtml(m.shortLabel)}</span>` : '';
+        }).join(' ');
+      } else {
+        const def = getStageActor(sk, answers);
+        tagHtml = `<span class="role-tag ${def.cls}">${escapeHtml(def.label)}</span>`;
+      }
+      return `<td class="matrix-cell">${tagHtml}</td>`;
+    }).join('');
+    return `<tr>
+      <td class="matrix-aspect-name">${escapeHtml(aspect.name)}</td>
+      ${cells}
+    </tr>`;
+  }).join('');
+
+  const totalReqs = applicable.reduce((sum, asp) =>
+    sum + STAGE_KEYS.filter(sk => asp.stages[sk] !== null && asp.stages[sk] !== undefined).length, 0);
+
+  return `
+    <div class="responsibility-matrix-section">
+      <div class="responsibility-matrix-header" onclick="
+        const w = this.nextElementSibling;
+        const collapsed = w.style.display === 'none';
+        w.style.display = collapsed ? 'block' : 'none';
+        const chev = this.querySelector('.matrix-chev');
+        if (chev) chev.style.transform = collapsed ? '' : 'rotate(-90deg)';
+      ">
+        <span class="matrix-title">📊 מטריצת אחריויות ודרישות</span>
+        <span class="matrix-sub">${applicable.length} נושאים · ${totalReqs} דרישות · 7 שלבים</span>
+        <span class="matrix-chev stage-chevron" style="font-size:14px; transition:transform 0.25s;">▼</span>
+      </div>
+      <div class="responsibility-matrix-wrap">
+        <table class="responsibility-matrix">
+          <thead>
+            <tr>
+              <th class="matrix-aspect-head">נושא</th>
+              ${headerCols}
+            </tr>
+          </thead>
+          <tbody>${bodyRows}</tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+// ============================================================
 // UTILITY
 // ============================================================
 
@@ -2114,7 +2431,7 @@ function renderRoleStats(tasks) {
   }).join('');
 }
 
-function renderViewByAspect(tasks, applicable) {
+function renderViewByAspect(tasks, applicable, answers) {
   let html = '';
   applicable.forEach(aspect => {
     const aspectTasks = tasks.filter(t => t.aspectId === aspect.id);
@@ -2130,18 +2447,44 @@ function renderViewByAspect(tasks, applicable) {
       return `<div class="timeline-step ${cls}">${STAGE_NAMES[sk].split('(')[0].trim()}</div>${arrow}`;
     }).join('');
 
+    // Responsibility column: list 7 stages, each with primary actor or "—"
+    const respRows = STAGE_KEYS.map((sk, i) => {
+      const stageShort = STAGE_NAMES[sk].split('(')[0].trim();
+      const t = aspectTasks.find(x => x.stageKey === sk);
+      let actorCell;
+      if (!t) {
+        actorCell = `<span class="arc-empty">—</span>`;
+      } else {
+        const m = ACTOR_META[t.primaryActor];
+        actorCell = m
+          ? `<span class="role-tag ${m.cls}">${escapeHtml(m.shortLabel)}</span>`
+          : `<span class="arc-empty">—</span>`;
+      }
+      return `
+        <div class="arc-row">
+          <span class="arc-stage"><span class="arc-stage-num">${i+1}</span>${escapeHtml(stageShort)}</span>
+          <span class="arc-actor">${actorCell}</span>
+        </div>`;
+    }).join('');
+
     html += `
       <div class="aspect-card">
         <div class="aspect-card-header" onclick="
-          const c = this.parentElement.querySelector('.aspect-tasks-container');
-          c.style.display = c.style.display === 'none' ? 'block' : 'none';
+          const body = this.parentElement.querySelector('.aspect-card-body');
+          body.style.display = body.style.display === 'none' ? 'flex' : 'none';
         ">
           <div class="aspect-card-title">🌿 ${escapeHtml(aspect.name)}</div>
           <span class="aspect-card-progress">${doneCount}/${aspectTasks.length} משימות</span>
         </div>
         <div class="aspect-timeline">${timelineHtml}</div>
-        <div class="aspect-tasks-container">
-          ${aspectTasks.map(renderTaskCard).join('')}
+        <div class="aspect-card-body">
+          <div class="aspect-tasks-container">
+            ${aspectTasks.map(renderTaskCard).join('')}
+          </div>
+          <div class="aspect-responsibility-column">
+            <div class="arc-title">אחראים בכל שלב</div>
+            ${respRows}
+          </div>
         </div>
       </div>`;
   });
@@ -2156,6 +2499,21 @@ function renderViewByStage(tasks, answers) {
     const stageName = STAGE_NAMES[stageKey];
     const stageColor = STAGE_COLORS[stageKey];
     const stageIdx = STAGE_KEYS.indexOf(stageKey) + 1;
+
+    // Build responsibility bar: unique primary actors + counts
+    const uniqueActors = [...new Set(stageTasks.map(t => t.primaryActor))];
+    const uniqueAspectIds = new Set(stageTasks.map(t => t.aspectId));
+    const actorPills = uniqueActors.map(a => {
+      const m = ACTOR_META[a];
+      return m ? `<span class="role-tag ${m.cls}">${escapeHtml(m.label)}</span>` : '';
+    }).join('');
+
+    const responsibilityBar = `
+      <div class="stage-responsibility-bar">
+        <span class="srb-label">אחראים בשלב זה:</span>
+        <span class="srb-actors">${actorPills}</span>
+        <span class="srb-stats">${uniqueAspectIds.size} נושאים · ${stageTasks.length} משימות</span>
+      </div>`;
 
     html += `
       <div class="stage-section">
@@ -2173,8 +2531,11 @@ function renderViewByStage(tasks, answers) {
             <span class="stage-chevron">▼</span>
           </span>
         </div>
-        <div class="stage-content" style="padding:12px 14px;">
-          ${stageTasks.map(renderTaskCard).join('')}
+        <div class="stage-content">
+          ${responsibilityBar}
+          <div style="padding:12px 14px;">
+            ${stageTasks.map(renderTaskCard).join('')}
+          </div>
         </div>
       </div>`;
   });
@@ -2288,7 +2649,12 @@ function renderResults(answers, applicable) {
   const body = document.getElementById('results-body');
   body.innerHTML = '';
 
-  // === ROLES TABLE (responsibility matrix) — at top
+  // === RESPONSIBILITY MATRIX (aspects × stages) — at top
+  const matrixDiv = document.createElement('div');
+  matrixDiv.innerHTML = buildResponsibilityMatrix(applicable, answers);
+  body.appendChild(matrixDiv);
+
+  // === ROLES TABLE (per-stage role breakdown)
   const rolesDiv = document.createElement('div');
   rolesDiv.innerHTML = buildRolesTable(answers);
   body.appendChild(rolesDiv);
@@ -2336,7 +2702,7 @@ function renderResults(answers, applicable) {
         </div>
         <div class="view-role-content">${renderViewByRole(tasks)}</div>
       </div>
-      <div class="view-body view-aspect">${renderViewByAspect(tasks, applicable)}</div>
+      <div class="view-body view-aspect">${renderViewByAspect(tasks, applicable, answers)}</div>
       <div class="view-body view-stage">${renderViewByStage(tasks, answers)}</div>
     </div>`;
 
