@@ -93,7 +93,7 @@
     display: flex;
     align-items: center;
     padding: 10px 16px;
-    color: rgba(255,255,255,0.5);
+    color: rgba(255,255,255,0.75);
     font-size: 13px;
     font-weight: 600;
     white-space: nowrap;
@@ -104,7 +104,7 @@
   .progress-step-num {
     width: 22px; height: 22px;
     border-radius: 50%;
-    background: rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.25);
     display: flex; align-items: center; justify-content: center;
     font-size: 11px; font-weight: 800;
     flex-shrink: 0;
@@ -893,6 +893,420 @@
     line-height: 1; padding: 0 4px;
   }
 
+  /* ===== RESPONSIBILITY MATRIX ===== */
+  .responsibility-matrix-section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .responsibility-matrix-header {
+    background: linear-gradient(135deg, #1b5e20, #2e7d32);
+    color: white;
+    padding: 13px 22px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+    gap: 10px;
+  }
+  .responsibility-matrix-header:hover { filter: brightness(1.08); }
+  .responsibility-matrix-header .matrix-title {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .responsibility-matrix-header .matrix-sub {
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0.85;
+    margin-right: auto;
+  }
+  .responsibility-matrix-wrap {
+    overflow-x: auto;
+    max-height: 520px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .responsibility-matrix {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12px;
+    background: white;
+  }
+  .responsibility-matrix th,
+  .responsibility-matrix td {
+    border-bottom: 1px solid #eef3ee;
+    border-left: 1px solid #f4f6f4;
+    padding: 7px 8px;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.35;
+  }
+  .responsibility-matrix thead th {
+    background: #f1f8f1;
+    color: var(--green-dark);
+    font-weight: 700;
+    font-size: 11.5px;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    border-bottom: 2px solid var(--border);
+    white-space: normal;
+    min-width: 92px;
+  }
+  .responsibility-matrix thead th.matrix-aspect-head {
+    text-align: right;
+    min-width: 160px;
+    z-index: 4;
+    right: 0;
+    position: sticky;
+    background: #e8f5e9;
+  }
+  .responsibility-matrix tbody td.matrix-aspect-name {
+    text-align: right;
+    font-weight: 700;
+    color: var(--green-dark);
+    background: #fafdf8;
+    position: sticky;
+    right: 0;
+    z-index: 2;
+    font-size: 12.5px;
+    min-width: 160px;
+    border-left: 2px solid var(--border);
+  }
+  .responsibility-matrix tbody tr:hover td:not(.matrix-aspect-name) {
+    background: #f5fbf5;
+  }
+  .responsibility-matrix tbody tr:hover td.matrix-aspect-name {
+    background: #eaf6ea;
+  }
+  .responsibility-matrix .matrix-cell {
+    min-width: 92px;
+  }
+  .responsibility-matrix .matrix-cell-empty {
+    background: repeating-linear-gradient(135deg, #fafafa 0 6px, #f2f2f2 6px 12px);
+    color: #bbb;
+    font-style: italic;
+    font-size: 13px;
+  }
+  .responsibility-matrix .matrix-stage-num {
+    display: inline-block;
+    background: rgba(0,0,0,0.08);
+    color: inherit;
+    border-radius: 50%;
+    width: 18px; height: 18px;
+    line-height: 18px;
+    font-size: 10.5px;
+    font-weight: 800;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .responsibility-matrix .role-tag {
+    font-size: 10.5px;
+    padding: 2px 7px;
+    margin: 1px;
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.3;
+  }
+
+  /* ===== STAGE RESPONSIBILITY BAR ===== */
+  .stage-responsibility-bar {
+    background: linear-gradient(135deg, #f8fbf8, #f1f8f1);
+    border-bottom: 1px solid #c8e6c9;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+  }
+  .stage-responsibility-bar .srb-label {
+    font-weight: 700;
+    color: var(--green-dark);
+    flex-shrink: 0;
+  }
+  .stage-responsibility-bar .srb-actors {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .stage-responsibility-bar .srb-stats {
+    margin-right: auto;
+    color: #555;
+    font-size: 12px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+
+  /* ===== ASPECT RESPONSIBILITY COLUMN ===== */
+  .aspect-card-body {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+  .aspect-tasks-container { flex: 1; min-width: 0; }
+  .aspect-responsibility-column {
+    flex: 0 0 200px;
+    background: #fafdf8;
+    border-right: 1px solid #eef3ee;
+    padding: 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .aspect-responsibility-column .arc-title {
+    font-weight: 700;
+    color: var(--green-dark);
+    font-size: 12px;
+    border-bottom: 1px solid #eef3ee;
+    padding-bottom: 5px;
+    margin-bottom: 2px;
+  }
+  .aspect-responsibility-column .arc-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.35;
+    padding: 3px 0;
+    border-bottom: 1px dotted #eef3ee;
+  }
+  .aspect-responsibility-column .arc-row:last-child { border-bottom: none; }
+  .aspect-responsibility-column .arc-stage {
+    flex: 0 0 auto;
+    font-size: 11px;
+    color: #555;
+    font-weight: 600;
+    min-width: 70px;
+  }
+  .aspect-responsibility-column .arc-stage-num {
+    display: inline-block;
+    width: 16px; height: 16px;
+    line-height: 16px;
+    border-radius: 50%;
+    background: #e0e7e0;
+    color: #444;
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+    margin-left: 4px;
+  }
+  .aspect-responsibility-column .arc-actor {
+    flex: 1;
+    text-align: left;
+  }
+  .aspect-responsibility-column .arc-actor .role-tag {
+    font-size: 10.5px;
+    padding: 1px 6px;
+    margin: 0;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .aspect-responsibility-column .arc-empty {
+    color: #bbb;
+    font-style: italic;
+    font-size: 12px;
+  }
+
+  @media (max-width: 768px) {
+    .aspect-card-body { flex-direction: column; }
+    .aspect-responsibility-column {
+      flex: 1 1 auto;
+      border-right: none;
+      border-top: 1px solid #eef3ee;
+    }
+  }
+
+  /* ===== ACCESSIBILITY: FOCUS STYLES ===== */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  button:focus-visible, a:focus-visible, input:focus-visible, [role="button"]:focus-visible, select:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ===== REAL-TIME VALIDATION FEEDBACK ===== */
+  #validation-feedback {
+    margin: 14px auto 0;
+    max-width: 520px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    border: 1.5px solid transparent;
+    transition: all 0.2s ease;
+    line-height: 1.5;
+  }
+  #validation-feedback.vf-success {
+    background: #e8f5e9;
+    color: #1b5e20;
+    border-color: #66bb6a;
+  }
+  #validation-feedback.vf-warn {
+    background: #fff8e1;
+    color: #6e4f00;
+    border-color: #ffc107;
+  }
+  #validation-feedback.vf-error {
+    background: #ffebee;
+    color: #8e0000;
+    border-color: #ef5350;
+  }
+  #validation-feedback .vf-list {
+    display: block;
+    margin-top: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    opacity: 0.85;
+    line-height: 1.5;
+  }
+
+  /* ===== DETAILS / SUMMARY (Section B grouped special chars) ===== */
+  details.special-chars-group {
+    margin-bottom: 6px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fafdf8;
+    overflow: hidden;
+  }
+  details.special-chars-group > summary {
+    cursor: pointer;
+    padding: 11px 16px;
+    font-weight: 700;
+    color: var(--green-dark);
+    font-size: 13.5px;
+    background: linear-gradient(135deg, #f1f8f1, #e8f5e9);
+    border-bottom: 1px solid transparent;
+    list-style: none;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  details.special-chars-group > summary::-webkit-details-marker { display: none; }
+  details.special-chars-group > summary::before {
+    content: '▶';
+    font-size: 11px;
+    color: var(--green);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  details.special-chars-group[open] > summary::before {
+    transform: rotate(90deg);
+  }
+  details.special-chars-group[open] > summary {
+    border-bottom-color: #c8e6c9;
+  }
+  details.special-chars-group .checkbox-grid {
+    padding: 12px;
+    margin-bottom: 0;
+  }
+  details.special-chars-group .sc-count {
+    background: var(--green);
+    color: white;
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-right: auto;
+  }
+
+  /* ===== MOBILE RESPONSIBILITY CARDS (replaces matrix table on small screens) ===== */
+  .responsibility-cards { display: none; }
+  .responsibility-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .responsibility-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green-dark);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1.5px solid var(--green-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .responsibility-card-title .rc-leaf {
+    font-size: 15px;
+  }
+  .resp-stage-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #eef3ee;
+    font-size: 12.5px;
+  }
+  .resp-stage-row:last-child { border-bottom: none; }
+  .resp-stage-row .resp-stage-num {
+    flex: 0 0 22px;
+    width: 22px; height: 22px;
+    background: var(--green-light);
+    color: var(--green-dark);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 11px;
+    border: 1px solid #c8e6c9;
+  }
+  .resp-stage-row .resp-stage-name {
+    flex: 1;
+    color: #333;
+    font-weight: 600;
+    min-width: 0;
+  }
+  .resp-stage-row .resp-stage-actor {
+    flex: 0 0 auto;
+    text-align: left;
+    max-width: 55%;
+  }
+  .resp-stage-row .resp-stage-actor .role-tag {
+    font-size: 10.5px;
+    padding: 2px 7px;
+    margin: 1px;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .resp-stage-row.resp-empty {
+    opacity: 0.55;
+  }
+  .resp-stage-row.resp-empty .resp-stage-num {
+    background: #fafafa;
+    color: #aaa;
+    border-color: #e0e0e0;
+  }
+  .resp-stage-row.resp-empty .resp-stage-actor {
+    color: #aaa;
+    font-style: italic;
+  }
+
+  @media (max-width: 768px) {
+    .responsibility-matrix-wrap { display: none; }
+    .responsibility-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 12px;
+    }
+  }
+
   /* ===== PRINT ===== */
   @media print {
     header, .card:not(#results-card), .btn-print, .btn-reset, .btn-generate,
@@ -903,6 +1317,18 @@
     body { background: white; }
     .stage-section { page-break-inside: avoid; }
     .container { margin: 0; max-width: 100%; }
+    .responsibility-matrix-wrap {
+      max-height: none !important;
+      overflow: visible !important;
+      display: block !important;
+    }
+    .responsibility-cards { display: none !important; }
+    .responsibility-matrix-section { page-break-inside: avoid; }
+    .responsibility-matrix thead th { position: static; }
+    .responsibility-matrix tbody td.matrix-aspect-name { position: static; }
+    .aspect-card-body { flex-direction: row; }
+    .aspect-card { page-break-inside: avoid; }
+    .stage-responsibility-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 
   /* ===== RESPONSIVE ===== */
@@ -1040,63 +1466,68 @@
       </div>
     </div>
 
-    <div class="section-label">מאפיינים מיוחדים</div>
-    <div class="checkbox-grid">
-      <div class="checkbox-item">
-        <input type="checkbox" id="has_basement"> <label for="has_basement">כולל בנייה בתת הקרקע / מרתף / חניון תת-קרקעי</label>
+    <details class="special-chars-group" open>
+      <summary>
+        <span>📦 מאפיינים מיוחדים</span>
+        <span class="sc-count">18 פריטים</span>
+      </summary>
+      <div class="checkbox-grid">
+        <div class="checkbox-item">
+          <input type="checkbox" id="has_basement"> <label for="has_basement">כולל בנייה בתת הקרקע / מרתף / חניון תת-קרקעי</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="has_parking"> <label for="has_parking">כולל מקומות חניה (לכלי רכב)</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="height_29"> <label for="height_29">גובה מבנה מעל 29 מטרים (נדרש גנרטור חירום)</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="height_60"> <label for="height_60">גובה מבנה מעל 45 מטרים / גובה מעל 60 מטרים / אורך מעל 90 מ' וגובה מעל 15 מ'</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="built_before_2000"> <label for="built_before_2000">הריסה / שיפוץ / תוספת למבנה שנבנה לפני שנת 2000</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="has_fireplace"> <label for="has_fireplace">כולל קמין / תנור הסקה</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="has_generator"> <label for="has_generator">כולל גנרטור חירום (מבנה הנדרש בגנרטור ע"פ חוק)</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="has_radiation"> <label for="has_radiation">כולל מקורות קרינה בלתי מייננת (אנטנות, מתקני חשמל, ציוד רפואי)</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="has_hazmat"> <label for="has_hazmat">כולל חומרים מסוכנים טעוני היתר רעלים בכמויות מתאימות</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="has_odor"> <label for="has_odor">כולל מקורות ריח (מאפייה, מטבחיים, קומפוסט, מכון טיהור שפכים, גידול בעלי חיים)</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="has_noise"> <label for="has_noise">כולל מקורות רעש או הבקשה בסמיכות למקורות רעש</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="has_emissions"> <label for="has_emissions">כולל פליטות לאוויר (תעשייה, ארובות, מתקנים מייצרי פליטות)</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="has_wastewater"> <label for="has_wastewater">מייצר שפכי תעשייה</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="has_pv"> <label for="has_pv">כולל / נדרש הכנה למתקני פוטו-וולטאיים (PV)</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="requires_green_building"> <label for="requires_green_building">נדרש בנייה ירוקה (ת"י 5281 / LEED)</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="requires_green_roof"> <label for="requires_green_roof">נדרש גג מועיל (גג ירוק/כחול/חום) ע"פ הוראות תוכנית / מדיניות ועדה</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="has_renewable_energy"> <label for="has_renewable_energy">תוכנית מפנה לנספח הערכת פוטנציאל ייצור אנרגייה מתחדשת</label>
+        </div>
+        <div class="checkbox-item">
+          <input type="checkbox" id="near_light_sensitive"> <label for="near_light_sensitive">הבנייה בקרבה לשטחים פתוחים / שימושים רגישים לזיהום אור (מגורים, בתי חולים)</label>
+        </div>
       </div>
-      <div class="checkbox-item">
-        <input type="checkbox" id="has_parking"> <label for="has_parking">כולל מקומות חניה (לכלי רכב)</label>
-      </div>
-      <div class="checkbox-item">
-        <input type="checkbox" id="height_29"> <label for="height_29">גובה מבנה מעל 29 מטרים (נדרש גנרטור חירום)</label>
-      </div>
-      <div class="checkbox-item">
-        <input type="checkbox" id="height_60"> <label for="height_60">גובה מבנה מעל 45 מטרים / גובה מעל 60 מטרים / אורך מעל 90 מ' וגובה מעל 15 מ'</label>
-      </div>
-      <div class="checkbox-item">
-        <input type="checkbox" id="built_before_2000"> <label for="built_before_2000">הריסה / שיפוץ / תוספת למבנה שנבנה לפני שנת 2000</label>
-      </div>
-      <div class="checkbox-item">
-        <input type="checkbox" id="has_fireplace"> <label for="has_fireplace">כולל קמין / תנור הסקה</label>
-      </div>
-      <div class="checkbox-item">
-        <input type="checkbox" id="has_generator"> <label for="has_generator">כולל גנרטור חירום (מבנה הנדרש בגנרטור ע"פ חוק)</label>
-      </div>
-      <div class="checkbox-item">
-        <input type="checkbox" id="has_radiation"> <label for="has_radiation">כולל מקורות קרינה בלתי מייננת (אנטנות, מתקני חשמל, ציוד רפואי)</label>
-      </div>
-      <div class="checkbox-item">
-        <input type="checkbox" id="has_hazmat"> <label for="has_hazmat">כולל חומרים מסוכנים טעוני היתר רעלים בכמויות מתאימות</label>
-      </div>
-      <div class="checkbox-item">
-        <input type="checkbox" id="has_odor"> <label for="has_odor">כולל מקורות ריח (מאפייה, מטבחיים, קומפוסט, מכון טיהור שפכים, גידול בעלי חיים)</label>
-      </div>
-      <div class="checkbox-item">
-        <input type="checkbox" id="has_noise"> <label for="has_noise">כולל מקורות רעש או הבקשה בסמיכות למקורות רעש</label>
-      </div>
-      <div class="checkbox-item">
-        <input type="checkbox" id="has_emissions"> <label for="has_emissions">כולל פליטות לאוויר (תעשייה, ארובות, מתקנים מייצרי פליטות)</label>
-      </div>
-      <div class="checkbox-item">
-        <input type="checkbox" id="has_wastewater"> <label for="has_wastewater">מייצר שפכי תעשייה</label>
-      </div>
-      <div class="checkbox-item">
-        <input type="checkbox" id="has_pv"> <label for="has_pv">כולל / נדרש הכנה למתקני פוטו-וולטאיים (PV)</label>
-      </div>
-      <div class="checkbox-item">
-        <input type="checkbox" id="requires_green_building"> <label for="requires_green_building">נדרש בנייה ירוקה (ת"י 5281 / LEED)</label>
-      </div>
-      <div class="checkbox-item">
-        <input type="checkbox" id="requires_green_roof"> <label for="requires_green_roof">נדרש גג מועיל (גג ירוק/כחול/חום) ע"פ הוראות תוכנית / מדיניות ועדה</label>
-      </div>
-      <div class="checkbox-item">
-        <input type="checkbox" id="has_renewable_energy"> <label for="has_renewable_energy">תוכנית מפנה לנספח הערכת פוטנציאל ייצור אנרגייה מתחדשת</label>
-      </div>
-      <div class="checkbox-item">
-        <input type="checkbox" id="near_light_sensitive"> <label for="near_light_sensitive">הבנייה בקרבה לשטחים פתוחים / שימושים רגישים לזיהום אור (מגורים, בתי חולים)</label>
-      </div>
-    </div>
+    </details>
   </div>
 
   <!-- SECTION C: Location -->
@@ -1147,10 +1578,13 @@
   </div>
 
   <div class="btn-wrap">
-    <button class="btn-generate" onclick="generateChecklist()" id="btn-generate">
+    <button class="btn-generate" onclick="generateChecklist()" id="btn-generate" aria-describedby="validation-feedback">
       ⚙️ צור צ'קליסט דרישות סביבתיות
-      <span class="btn-counter" id="selection-counter">0</span>
+      <span class="btn-counter" id="selection-counter" aria-label="פריטים שנבחרו">0</span>
     </button>
+    <div id="validation-feedback" class="vf-error" role="status" aria-live="polite" aria-atomic="true">
+      ❌ בחרו סוג עבודות קודם
+    </div>
   </div>
 </div>
 
@@ -1766,11 +2200,11 @@ function buildRolesTable(answers) {
 
   return `
     <div class="roles-section">
-      <div class="roles-section-header" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display==='none'?'block':'none'; this.querySelector('.stage-chevron').style.transform = this.nextElementSibling.style.display==='none'?'rotate(-90deg)':'';">
-        👥 חלוקת אחריות גורמים לפי שלבי הרישוי
+      <div class="roles-section-header" role="button" tabindex="0" aria-expanded="true" aria-controls="roles-section-body" onclick="toggleCollapsible(this, this.nextElementSibling)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCollapsible(this, this.nextElementSibling);}">
+        <span>👥 חלוקת אחריות גורמים לפי שלבי הרישוי</span>
         <span class="stage-chevron" style="font-size:18px; transition:transform 0.25s;">▼</span>
       </div>
-      <div style="overflow-x:auto;">
+      <div id="roles-section-body" style="overflow-x:auto;">
         <table class="roles-table">
           <thead><tr>
             <th style="width:160px;">שלב</th>
@@ -1780,6 +2214,160 @@ function buildRolesTable(answers) {
         </table>
       </div>
     </div>`;
+}
+
+// Generic collapsible toggle with ARIA support
+function toggleCollapsible(header, target) {
+  if (!target) return;
+  const isOpen = target.style.display !== 'none';
+  target.style.display = isOpen ? 'none' : (target.tagName === 'TABLE' || target.classList.contains('aspect-card-body') ? 'flex' : 'block');
+  // Determine appropriate display for the body
+  if (!isOpen) {
+    if (target.classList.contains('aspect-card-body')) {
+      target.style.display = 'flex';
+    } else {
+      target.style.display = 'block';
+    }
+  }
+  header.setAttribute('aria-expanded', String(!isOpen));
+  header.classList.toggle('collapsed', isOpen);
+  const chev = header.querySelector('.stage-chevron, .matrix-chev');
+  if (chev) chev.style.transform = isOpen ? 'rotate(-90deg)' : '';
+}
+
+// ============================================================
+// RESPONSIBILITY MATRIX — aspects × stages
+// ============================================================
+
+function buildResponsibilityMatrix(applicable, answers) {
+  if (!applicable || applicable.length === 0) return '';
+
+  // Header row: aspect label + 7 stage columns
+  const headerCols = STAGE_KEYS.map((sk, i) => {
+    const shortName = STAGE_NAMES[sk].split('(')[0].trim();
+    return `<th class="matrix-cell" title="${escapeHtml(STAGE_NAMES[sk])}">
+      <span class="matrix-stage-num">${i+1}</span>${escapeHtml(shortName)}
+    </th>`;
+  }).join('');
+
+  // Body rows: one per applicable aspect
+  const bodyRows = applicable.map(aspect => {
+    const cells = STAGE_KEYS.map(sk => {
+      const requirement = aspect.stages[sk];
+      // NA / null → empty cell
+      if (requirement === null || requirement === undefined) {
+        return `<td class="matrix-cell matrix-cell-empty" title="לא רלוונטי בשלב זה">—</td>`;
+      }
+      // Determine actor — prefer actors extracted from text, fall back to default
+      const extracted = extractActors(requirement);
+      const primaryActors = extracted.filter(a => !['consultant','applicant'].includes(a));
+      let tagHtml = '';
+      if (primaryActors.length) {
+        tagHtml = primaryActors.map(a => {
+          const m = ACTOR_META[a];
+          return m ? `<span class="role-tag ${m.cls}">${escapeHtml(m.shortLabel)}</span>` : '';
+        }).join(' ');
+      } else {
+        const def = getStageActor(sk, answers);
+        tagHtml = `<span class="role-tag ${def.cls}">${escapeHtml(def.label)}</span>`;
+      }
+      return `<td class="matrix-cell">${tagHtml}</td>`;
+    }).join('');
+    return `<tr>
+      <td class="matrix-aspect-name">${escapeHtml(aspect.name)}</td>
+      ${cells}
+    </tr>`;
+  }).join('');
+
+  const totalReqs = applicable.reduce((sum, asp) =>
+    sum + STAGE_KEYS.filter(sk => asp.stages[sk] !== null && asp.stages[sk] !== undefined).length, 0);
+
+  // Mobile card variant — rendered alongside the table (CSS hides/shows based on viewport)
+  const mobileCards = renderResponsibilityMatrixMobile(applicable, answers);
+
+  return `
+    <div class="responsibility-matrix-section">
+      <div class="responsibility-matrix-header" role="button" tabindex="0" aria-expanded="true" aria-controls="responsibility-matrix-body" onclick="toggleMatrix(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatrix(this);}">
+        <span class="matrix-title">📊 מטריצת אחריויות ודרישות</span>
+        <span class="matrix-sub">${applicable.length} נושאים · ${totalReqs} דרישות · 7 שלבים</span>
+        <span class="matrix-chev stage-chevron" style="font-size:14px; transition:transform 0.25s;">▼</span>
+      </div>
+      <div id="responsibility-matrix-body">
+        <div class="responsibility-matrix-wrap">
+          <table class="responsibility-matrix">
+            <thead>
+              <tr>
+                <th class="matrix-aspect-head">נושא</th>
+                ${headerCols}
+              </tr>
+            </thead>
+            <tbody>${bodyRows}</tbody>
+          </table>
+        </div>
+        ${mobileCards}
+      </div>
+    </div>`;
+}
+
+// Toggle matrix collapsible (both table + mobile cards together)
+function toggleMatrix(header) {
+  const body = document.getElementById('responsibility-matrix-body');
+  if (!body) return;
+  const isOpen = body.style.display !== 'none';
+  body.style.display = isOpen ? 'none' : 'block';
+  header.setAttribute('aria-expanded', String(!isOpen));
+  const chev = header.querySelector('.matrix-chev');
+  if (chev) chev.style.transform = isOpen ? 'rotate(-90deg)' : '';
+}
+
+// Mobile-friendly responsibility cards (replaces wide table on <768px viewports)
+function renderResponsibilityMatrixMobile(applicable, answers) {
+  if (!applicable || applicable.length === 0) return '';
+
+  const cards = applicable.map(aspect => {
+    const rows = STAGE_KEYS.map((sk, i) => {
+      const requirement = aspect.stages[sk];
+      const stageShort = STAGE_NAMES[sk].split('(')[0].trim();
+      if (requirement === null || requirement === undefined) {
+        return `
+          <div class="resp-stage-row resp-empty">
+            <span class="resp-stage-num">${i+1}</span>
+            <span class="resp-stage-name">${escapeHtml(stageShort)}</span>
+            <span class="resp-stage-actor">לא רלוונטי</span>
+          </div>`;
+      }
+      // Determine actor — prefer actors extracted from text, fall back to default
+      const extracted = extractActors(requirement);
+      const primaryActors = extracted.filter(a => !['consultant','applicant'].includes(a));
+      let tagHtml = '';
+      if (primaryActors.length) {
+        tagHtml = primaryActors.map(a => {
+          const m = ACTOR_META[a];
+          return m ? `<span class="role-tag ${m.cls}">${escapeHtml(m.shortLabel)}</span>` : '';
+        }).join(' ');
+      } else {
+        const def = getStageActor(sk, answers);
+        tagHtml = `<span class="role-tag ${def.cls}">${escapeHtml(def.label)}</span>`;
+      }
+      return `
+        <div class="resp-stage-row">
+          <span class="resp-stage-num">${i+1}</span>
+          <span class="resp-stage-name">${escapeHtml(stageShort)}</span>
+          <span class="resp-stage-actor">${tagHtml}</span>
+        </div>`;
+    }).join('');
+
+    return `
+      <div class="responsibility-card">
+        <div class="responsibility-card-title">
+          <span class="rc-leaf">🌿</span>
+          <span>${escapeHtml(aspect.name)}</span>
+        </div>
+        ${rows}
+      </div>`;
+  }).join('');
+
+  return `<div class="responsibility-cards" aria-label="מטריצת אחריויות — גרסת נייד">${cards}</div>`;
 }
 
 // ============================================================
@@ -2114,7 +2702,7 @@ function renderRoleStats(tasks) {
   }).join('');
 }
 
-function renderViewByAspect(tasks, applicable) {
+function renderViewByAspect(tasks, applicable, answers) {
   let html = '';
   applicable.forEach(aspect => {
     const aspectTasks = tasks.filter(t => t.aspectId === aspect.id);
@@ -2130,22 +2718,54 @@ function renderViewByAspect(tasks, applicable) {
       return `<div class="timeline-step ${cls}">${STAGE_NAMES[sk].split('(')[0].trim()}</div>${arrow}`;
     }).join('');
 
+    // Responsibility column: list 7 stages, each with primary actor or "—"
+    const respRows = STAGE_KEYS.map((sk, i) => {
+      const stageShort = STAGE_NAMES[sk].split('(')[0].trim();
+      const t = aspectTasks.find(x => x.stageKey === sk);
+      let actorCell;
+      if (!t) {
+        actorCell = `<span class="arc-empty">—</span>`;
+      } else {
+        const m = ACTOR_META[t.primaryActor];
+        actorCell = m
+          ? `<span class="role-tag ${m.cls}">${escapeHtml(m.shortLabel)}</span>`
+          : `<span class="arc-empty">—</span>`;
+      }
+      return `
+        <div class="arc-row">
+          <span class="arc-stage"><span class="arc-stage-num">${i+1}</span>${escapeHtml(stageShort)}</span>
+          <span class="arc-actor">${actorCell}</span>
+        </div>`;
+    }).join('');
+
     html += `
       <div class="aspect-card">
-        <div class="aspect-card-header" onclick="
-          const c = this.parentElement.querySelector('.aspect-tasks-container');
-          c.style.display = c.style.display === 'none' ? 'block' : 'none';
-        ">
+        <div class="aspect-card-header" role="button" tabindex="0" aria-expanded="true" onclick="toggleAspectCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAspectCard(this);}">
           <div class="aspect-card-title">🌿 ${escapeHtml(aspect.name)}</div>
           <span class="aspect-card-progress">${doneCount}/${aspectTasks.length} משימות</span>
         </div>
         <div class="aspect-timeline">${timelineHtml}</div>
-        <div class="aspect-tasks-container">
-          ${aspectTasks.map(renderTaskCard).join('')}
+        <div class="aspect-card-body">
+          <div class="aspect-tasks-container">
+            ${aspectTasks.map(renderTaskCard).join('')}
+          </div>
+          <div class="aspect-responsibility-column">
+            <div class="arc-title">אחראים בכל שלב</div>
+            ${respRows}
+          </div>
         </div>
       </div>`;
   });
   return html;
+}
+
+// Toggle aspect card body with ARIA support
+function toggleAspectCard(header) {
+  const body = header.parentElement.querySelector('.aspect-card-body');
+  if (!body) return;
+  const isOpen = body.style.display !== 'none';
+  body.style.display = isOpen ? 'none' : 'flex';
+  header.setAttribute('aria-expanded', String(!isOpen));
 }
 
 function renderViewByStage(tasks, answers) {
@@ -2157,13 +2777,24 @@ function renderViewByStage(tasks, answers) {
     const stageColor = STAGE_COLORS[stageKey];
     const stageIdx = STAGE_KEYS.indexOf(stageKey) + 1;
 
+    // Build responsibility bar: unique primary actors + counts
+    const uniqueActors = [...new Set(stageTasks.map(t => t.primaryActor))];
+    const uniqueAspectIds = new Set(stageTasks.map(t => t.aspectId));
+    const actorPills = uniqueActors.map(a => {
+      const m = ACTOR_META[a];
+      return m ? `<span class="role-tag ${m.cls}">${escapeHtml(m.label)}</span>` : '';
+    }).join('');
+
+    const responsibilityBar = `
+      <div class="stage-responsibility-bar">
+        <span class="srb-label">אחראים בשלב זה:</span>
+        <span class="srb-actors">${actorPills}</span>
+        <span class="srb-stats">${uniqueAspectIds.size} נושאים · ${stageTasks.length} משימות</span>
+      </div>`;
+
     html += `
       <div class="stage-section">
-        <div class="stage-header" style="background:${stageColor};" onclick="
-          const c = this.nextElementSibling;
-          c.style.display = c.style.display === 'none' ? 'block' : 'none';
-          this.classList.toggle('collapsed', c.style.display === 'none');
-        ">
+        <div class="stage-header" style="background:${stageColor};" role="button" tabindex="0" aria-expanded="true" onclick="toggleStageHeader(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleStageHeader(this);}">
           <div class="stage-header-right">
             <span class="stage-num">${stageIdx}</span>
             <span>${stageName}</span>
@@ -2173,8 +2804,11 @@ function renderViewByStage(tasks, answers) {
             <span class="stage-chevron">▼</span>
           </span>
         </div>
-        <div class="stage-content" style="padding:12px 14px;">
-          ${stageTasks.map(renderTaskCard).join('')}
+        <div class="stage-content">
+          ${responsibilityBar}
+          <div style="padding:12px 14px;">
+            ${stageTasks.map(renderTaskCard).join('')}
+          </div>
         </div>
       </div>`;
   });
@@ -2186,13 +2820,42 @@ function renderViewByStage(tasks, answers) {
 // ============================================================
 
 function attachResultHandlers() {
-  // Tab switching
+  // Tab switching (with ARIA)
   document.querySelectorAll('.view-tab').forEach(tab => {
     tab.onclick = function() {
-      document.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.view-body').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.view-tab').forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+        t.setAttribute('tabindex', '-1');
+      });
+      document.querySelectorAll('.view-body').forEach(v => {
+        v.classList.remove('active');
+        v.setAttribute('hidden', '');
+      });
       this.classList.add('active');
-      document.querySelector('.view-' + this.dataset.view).classList.add('active');
+      this.setAttribute('aria-selected', 'true');
+      this.setAttribute('tabindex', '0');
+      const panel = document.querySelector('.view-' + this.dataset.view);
+      if (panel) {
+        panel.classList.add('active');
+        panel.removeAttribute('hidden');
+      }
+    };
+    // Keyboard navigation: arrow keys between tabs
+    tab.onkeydown = function(e) {
+      const tabs = [...document.querySelectorAll('.view-tab')];
+      const idx = tabs.indexOf(this);
+      let nextIdx = -1;
+      // For RTL: ArrowLeft = next, ArrowRight = previous
+      if (e.key === 'ArrowLeft')  nextIdx = (idx + 1) % tabs.length;
+      if (e.key === 'ArrowRight') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      if (e.key === 'Home') nextIdx = 0;
+      if (e.key === 'End')  nextIdx = tabs.length - 1;
+      if (nextIdx !== -1) {
+        e.preventDefault();
+        tabs[nextIdx].focus();
+        tabs[nextIdx].click();
+      }
     };
   });
 
@@ -2234,6 +2897,16 @@ function attachTaskCheckboxHandlers() {
       if (aspectCard) refreshAspectProgress(aspectCard);
     };
   });
+}
+
+// Toggle stage header collapsed state with ARIA support
+function toggleStageHeader(header) {
+  const content = header.nextElementSibling;
+  if (!content) return;
+  const isOpen = content.style.display !== 'none';
+  content.style.display = isOpen ? 'none' : 'block';
+  header.classList.toggle('collapsed', isOpen);
+  header.setAttribute('aria-expanded', String(!isOpen));
 }
 
 function refreshAspectProgress(aspectCard) {
@@ -2288,7 +2961,12 @@ function renderResults(answers, applicable) {
   const body = document.getElementById('results-body');
   body.innerHTML = '';
 
-  // === ROLES TABLE (responsibility matrix) — at top
+  // === RESPONSIBILITY MATRIX (aspects × stages) — at top
+  const matrixDiv = document.createElement('div');
+  matrixDiv.innerHTML = buildResponsibilityMatrix(applicable, answers);
+  body.appendChild(matrixDiv);
+
+  // === ROLES TABLE (per-stage role breakdown)
   const rolesDiv = document.createElement('div');
   rolesDiv.innerHTML = buildRolesTable(answers);
   body.appendChild(rolesDiv);
@@ -2316,13 +2994,13 @@ function renderResults(answers, applicable) {
 
   // === TABS + 3 VIEWS ===
   const tabsHtml = `
-    <div class="view-tabs">
-      <button class="view-tab active" data-view="role">👥 לפי תפקיד</button>
-      <button class="view-tab" data-view="aspect">🌿 לפי היבט</button>
-      <button class="view-tab" data-view="stage">📋 לפי שלב</button>
+    <div class="view-tabs" role="tablist" aria-label="תצוגות צ'קליסט">
+      <button class="view-tab active" data-view="role" role="tab" aria-selected="true" aria-controls="view-role-content" id="tab-role-button">👥 לפי תפקיד</button>
+      <button class="view-tab" data-view="aspect" role="tab" aria-selected="false" aria-controls="view-aspect-content" id="tab-aspect-button" tabindex="-1">🌿 לפי היבט</button>
+      <button class="view-tab" data-view="stage" role="tab" aria-selected="false" aria-controls="view-stage-content" id="tab-stage-button" tabindex="-1">📋 לפי שלב</button>
     </div>
     <div class="view-container">
-      <div class="view-body view-role active">
+      <div class="view-body view-role active" role="tabpanel" id="view-role-content" aria-labelledby="tab-role-button">
         <div class="role-filter-bar">
           <label for="role-filter">אני:</label>
           <select id="role-filter">
@@ -2336,8 +3014,8 @@ function renderResults(answers, applicable) {
         </div>
         <div class="view-role-content">${renderViewByRole(tasks)}</div>
       </div>
-      <div class="view-body view-aspect">${renderViewByAspect(tasks, applicable)}</div>
-      <div class="view-body view-stage">${renderViewByStage(tasks, answers)}</div>
+      <div class="view-body view-aspect" role="tabpanel" id="view-aspect-content" aria-labelledby="tab-aspect-button" hidden>${renderViewByAspect(tasks, applicable, answers)}</div>
+      <div class="view-body view-stage" role="tabpanel" id="view-stage-content" aria-labelledby="tab-stage-button" hidden>${renderViewByStage(tasks, answers)}</div>
     </div>`;
 
   const tabsWrap = document.createElement('div');
@@ -2402,18 +3080,52 @@ function renderResults(answers, applicable) {
 // ===== INIT =====
 document.addEventListener('DOMContentLoaded', function() {
 
-  // Sync .checked class + update counter on every checkbox change
+  // Sync .checked class + update counter + validation feedback on every checkbox change
   document.querySelectorAll('.checkbox-item input').forEach(cb => {
     cb.addEventListener('change', function() {
       this.closest('.checkbox-item').classList.toggle('checked', this.checked);
       updateCounter();
       updateProgress();
+      updateValidationFeedback();
     });
   });
 
   updateCounter();
   updateProgress();
+  updateValidationFeedback();
 });
+
+// Real-time validation feedback — runs whenever a questionnaire checkbox changes
+function updateValidationFeedback() {
+  const el = document.getElementById('validation-feedback');
+  if (!el) return;
+
+  const answers = getAnswers();
+  const workTypes = ['wt_new','wt_demolish','wt_addition','wt_changes','wt_excavation','wt_demo_only','wt_roof'];
+  const hasWorkType = workTypes.some(wt => answers[wt]);
+
+  if (!hasWorkType) {
+    el.className = 'vf-error';
+    el.innerHTML = '❌ בחרו סוג עבודות קודם (שלב א׳)';
+    return;
+  }
+
+  const applicable = ASPECTS.filter(asp => asp.trigger(answers));
+  const count = applicable.length;
+
+  if (count === 0) {
+    el.className = 'vf-warn';
+    el.innerHTML = '⚠️ אין היבטים סביבתיים רלוונטיים עדיין — סמנו מאפיינים נוספים';
+    return;
+  }
+
+  // Success — show count + brief list of aspect names
+  const namesPreview = applicable.slice(0, 6).map(a => a.name).join(' · ');
+  const more = applicable.length > 6 ? ` · ועוד ${applicable.length - 6}` : '';
+  el.className = 'vf-success';
+  el.innerHTML = `✅ ${count} ${count === 1 ? 'היבט סביבתי יופעל' : 'היבטים סביבתיים יופעלו'}` +
+    `<span class="vf-list">${escapeHtml(namesPreview + more)}</span>`;
+}
 
 function updateCounter() {
   const count = document.querySelectorAll('#questionnaire .checkbox-item input:checked').length;
